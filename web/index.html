@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Anchor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='7' height='7' fill='%232f6fd6'/%3E%3Crect x='9' width='7' height='7' fill='%23d23c3c'/%3E%3Crect y='9' width='7' height='7' fill='%23e3d3a8'/%3E%3Crect x='9' y='9' width='7' height='7' fill='%23222'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Word Anchor</h1>
+    <p class="subtitulo">Plan de pistas para un tablero de 25 palabras</p>
+  </header>
+
+  <div id="carga" class="carga" role="status">
+    <span id="carga-texto">Cargando vectores…</span>
+    <progress id="carga-barra" max="1" value="0"></progress>
+  </div>
+
+  <main id="app" class="app" hidden>
+    <section class="panel panel-tablero" aria-labelledby="titulo-tablero">
+      <div class="panel-titulo">
+        <h2 id="titulo-tablero">Tablero</h2>
+        <span id="recuento" class="recuento"></span>
+      </div>
+
+      <div class="pinceles" role="toolbar" aria-label="Pinceles">
+        <button type="button" class="pincel" data-pincel="escribir" title="Escribir palabras">✎ Escribir</button>
+        <button type="button" class="pincel color-azul" data-pincel="azul">Azul</button>
+        <button type="button" class="pincel color-rojo" data-pincel="rojo">Rojo</button>
+        <button type="button" class="pincel color-neutral" data-pincel="neutral">Neutral</button>
+        <button type="button" class="pincel color-asesino" data-pincel="asesino">Asesino</button>
+        <button type="button" class="pincel" data-pincel="borrar" title="Quitar el color">Sin color</button>
+        <button type="button" class="pincel" data-pincel="descubrir" title="Marcar o desmarcar como descubierta">◐ Descubierta</button>
+      </div>
+
+      <div id="tablero" class="tablero"></div>
+
+      <div class="acciones">
+        <button type="button" id="girar-colores" title="Gira la carta de colores 90°">↻ Girar colores</button>
+        <button type="button" id="girar-palabras" title="Gira las palabras 90°">↻ Girar palabras</button>
+        <button type="button" id="ejemplo">Ejemplo</button>
+        <button type="button" id="limpiar-descubiertas">Tapar todas</button>
+        <button type="button" id="vaciar">Vaciar</button>
+      </div>
+      <div class="acciones">
+        <label class="boton-archivo">📷 Foto del tablero
+          <input type="file" id="foto-tablero" accept="image/*" capture="environment" hidden>
+        </label>
+        <label class="boton-archivo">🎨 Foto de la carta
+          <input type="file" id="foto-carta" accept="image/*" capture="environment" hidden>
+        </label>
+      </div>
+      <p id="aviso-tablero" class="aviso" role="status"></p>
+    </section>
+
+    <section class="panel panel-planes" aria-labelledby="titulo-planes">
+      <div class="panel-titulo">
+        <h2 id="titulo-planes">Plan de juego</h2>
+        <button type="button" id="planificar" class="principal">Planificar</button>
+      </div>
+      <div id="planes" class="planes"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-probar">
+      <h2 id="titulo-probar">Probar una pista</h2>
+      <form id="form-probar" class="form-probar">
+        <input id="pista" type="text" placeholder="Pista" autocomplete="off" autocapitalize="none" required>
+        <select id="equipo-pista" aria-label="Equipo">
+          <option value="azul">Equipo azul</option>
+          <option value="rojo">Equipo rojo</option>
+        </select>
+        <button type="submit">Probar</button>
+      </form>
+      <div id="resultado-pista"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-ajustes">
+      <details>
+        <summary><h2 id="titulo-ajustes">Ajustes</h2></summary>
+        <form id="ajustes" class="ajustes"></form>
+        <button type="button" id="restaurar-ajustes">Valores por defecto</button>
+      </details>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span id="info-modelo"></span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

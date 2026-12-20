@@ -91,6 +91,12 @@ export class EspacioWeb {
     return fila === null ? null : this.palabras[fila];
   }
 
+  /** La forma más frecuente con las mismas letras sin tildes ("camara" -> "cámara"). Para el OCR. */
+  formaPreferida(palabra) {
+    const fila = this.posicionSinTildes.get(normalizar(palabra));
+    return fila === undefined ? this.formaCanonica(palabra) : this.palabras[fila];
+  }
+
   vectorDeFila(fila) {
     const d = this.dimensiones;
     const v = new Float32Array(d);
