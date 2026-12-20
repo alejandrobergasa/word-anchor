@@ -1,0 +1,6 @@
+{
+  "objetivo": ["rey", "caballo", "espada", "bruja", "mago", "fuego", "escudo", "torre", "veneno"],
+  "evitar": ["avión", "cámara", "isla", "hoja", "guante", "teatro", "cohete", "jirafa",
+             "pastel", "bandera", "sombrero", "carta", "lápiz", "cama", "iglesia"],
+  "criticas": ["espía"]
+}

@@ -1,0 +1,6 @@
+{
+  "objetivo": ["selva", "elefante", "mono", "serpiente", "loro", "río", "cocodrilo", "tribu", "mapa"],
+  "evitar": ["biblioteca", "cuchillo", "piano", "luna", "casco", "hotel", "perro",
+             "ciudad", "ropa", "pelota", "caja", "avión", "queso", "mesa", "pluma"],
+  "criticas": ["veneno"]
+}

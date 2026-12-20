@@ -1,0 +1,6 @@
+{
+  "objetivo": ["cohete", "planeta", "astronauta", "estrella", "telescopio", "alien", "órbita", "gravedad", "robot"],
+  "evitar": ["pan", "caballo", "playa", "sombrero", "tijera", "orquesta", "campana",
+             "tigre", "sandía", "bicicleta", "granja", "rey", "pato", "lago", "cuaderno"],
+  "criticas": ["agujero"]
+}

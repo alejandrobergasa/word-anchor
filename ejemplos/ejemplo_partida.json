@@ -1,0 +1,6 @@
+{
+  "objetivo": ["luna", "oso", "playa", "barco", "estrella", "miel", "ola", "pirata", "corona"],
+  "evitar": ["hospital", "banco", "lápiz", "tren", "cuchillo", "piano", "nieve", "avión",
+             "llave", "escuela", "fuego", "mesa", "globo", "tijera", "casa"],
+  "criticas": ["bomba"]
+}

@@ -1,0 +1,7 @@
+# Entorno virtual y archivos generados por Python
+.venv/
+__pycache__/
+*.pyc
+
+# Claves y configuración local (la clave de DeepSeek va en la variable de entorno DEEPSEEK_API_KEY)
+.env

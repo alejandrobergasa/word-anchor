@@ -1,0 +1,6 @@
+{
+  "objetivo": ["escuela", "profesor", "libro", "pizarra", "examen", "mochila", "recreo", "lápiz", "nota"],
+  "evitar": ["volcán", "tiburón", "corona", "cueva", "dragón", "farola", "moneda", "gato",
+             "tormenta", "bosque", "zanahoria", "balcón", "violín", "mina", "desierto"],
+  "criticas": ["fantasma"]
+}

@@ -1,0 +1,5 @@
+{
+  "objetivo": ["árbol", "pájaro", "río", "hoguera", "lobo"],
+  "evitar": ["ciudad", "coche", "ordenador", "oficina"],
+  "criticas": ["selva"]
+}

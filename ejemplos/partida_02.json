@@ -1,0 +1,6 @@
+{
+  "objetivo": ["hospital", "enfermera", "bata", "jeringa", "fiebre", "ambulancia", "vacuna", "hueso", "pastilla"],
+  "evitar": ["montaña", "zapato", "pirata", "cuchara", "globo", "nieve", "cine", "tambor",
+             "camello", "puerta", "isla", "estrella", "manzana", "carretera", "ventana"],
+  "criticas": ["bomba"]
+}

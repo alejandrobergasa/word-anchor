@@ -1,0 +1,5 @@
+{
+  "objetivo": ["sal", "pimienta", "aceite", "horno", "cuchillo"],
+  "evitar": ["montaña", "tren", "libro", "pared"],
+  "criticas": ["restaurante"]
+}

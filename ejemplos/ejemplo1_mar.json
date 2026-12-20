@@ -1,0 +1,5 @@
+{
+  "objetivo": ["luna", "playa", "ola", "barco", "estrella"],
+  "evitar": ["hospital", "banco", "lápiz", "tren"],
+  "criticas": ["piscina"]
+}
