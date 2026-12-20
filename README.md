@@ -369,10 +369,10 @@ método y los mismos parámetros por defecto que `buscador.py`, `planificador.py
 - **Foto de la carta**: se lee en el navegador (`web/js/carta.js`): se clasifica cada píxel por su
   tono, se localiza la cuadrícula y se vota el color del centro de cada casilla. Si la carta estaba
   girada respecto al tablero, usa «Girar colores».
-- **Contraseña**: `middleware.js` pide la contraseña de la variable de entorno `SITE_PASSWORD`
-  (el usuario puede ser cualquiera). Para cambiarla: Vercel → proyecto word-anchor → Settings →
-  Environment Variables → `SITE_PASSWORD` → Edit, y vuelve a desplegar (Deployments → ⋯ → Redeploy).
-  Sin la variable, el sitio queda abierto.
+- **Contraseña**: `middleware.js` pide el usuario y la contraseña de las variables de entorno
+  `SITE_USER` y `SITE_PASSWORD`. Para cambiarlos: Vercel → proyecto word-anchor → Settings →
+  Environment Variables → Edit, y vuelve a desplegar (Deployments → ⋯ → Redeploy). Sin `SITE_USER`
+  vale cualquier usuario; sin `SITE_PASSWORD` el sitio queda abierto.
 
 ### Regenerar el archivo de vectores
 

@@ -1,7 +1,7 @@
-// Protege todo el sitio (página, vectores y /api) con una contraseña sencilla.
-// La contraseña se configura en Vercel con la variable de entorno SITE_PASSWORD
-// (Settings → Environment Variables). El navegador la pide con su diálogo de usuario y
-// contraseña: el usuario puede ser cualquiera. Si la variable no existe, el sitio queda abierto.
+// Protege todo el sitio (página, vectores y /api) con un usuario y una contraseña sencillos.
+// Se configuran en Vercel con las variables de entorno SITE_USER y SITE_PASSWORD
+// (Settings → Environment Variables). El navegador los pide con su diálogo de usuario y
+// contraseña. Sin SITE_USER vale cualquier usuario; sin SITE_PASSWORD el sitio queda abierto.
 
 export const config = {
   matcher: "/:path*",
@@ -18,14 +18,17 @@ function iguales(a, b) {
 export default function middleware(request) {
   const contrasena = process.env.SITE_PASSWORD;
   if (!contrasena) return;
+  const usuario = process.env.SITE_USER;
 
   const cabecera = request.headers.get("authorization") || "";
   if (cabecera.startsWith("Basic ")) {
     try {
       const decodificado = new TextDecoder().decode(
         Uint8Array.from(atob(cabecera.slice(6)), (c) => c.charCodeAt(0)));
-      const recibida = decodificado.slice(decodificado.indexOf(":") + 1);
-      if (iguales(recibida, contrasena)) return;
+      const separador = decodificado.indexOf(":");
+      const usuarioRecibido = decodificado.slice(0, separador);
+      const recibida = decodificado.slice(separador + 1);
+      if (iguales(recibida, contrasena) && (!usuario || iguales(usuarioRecibido, usuario))) return;
     } catch {
       // cabecera mal formada: se vuelve a pedir la contraseña
     }
