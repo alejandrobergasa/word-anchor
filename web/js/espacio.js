@@ -53,7 +53,9 @@ export class EspacioWeb {
   }
 
   static async cargar(url, alProgresar) {
-    const respuesta = await fetch(url);
+    // "no-cache": el navegador revalida con el servidor (ETag) en cada carga; si el archivo no ha
+    // cambiado la respuesta es un 304 sin cuerpo, y nunca se queda con una copia vieja o con un error.
+    const respuesta = await fetch(url, { cache: "no-cache" });
     if (!respuesta.ok) throw new Error(`No se pudo descargar ${url} (${respuesta.status}).`);
     const total = Number(respuesta.headers.get("content-length")) || 0;
     if (!respuesta.body || !alProgresar) return new EspacioWeb(await respuesta.arrayBuffer());

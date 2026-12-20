@@ -358,7 +358,7 @@ function conectarEventos() {
 
 async function iniciar() {
   try {
-    espacio = await EspacioWeb.cargar("datos/vectores.bin", (recibido, total) => {
+    espacio = await EspacioWeb.cargar("datos/vectores.bin?v=2", (recibido, total) => {
       $("#carga-texto").textContent = `Cargando vectores… ${(recibido / 1e6).toFixed(1)}${total ? ` de ${(total / 1e6).toFixed(1)}` : ""} MB`;
       if (total) $("#carga-barra").value = recibido / total;
     });
