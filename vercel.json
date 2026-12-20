@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "web",
+  "functions": {
+    "api/leer_tablero.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{web/**,tests/**,ejemplos/**,*.md,.git/**}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/datos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache"
+        }
+      ]
+    }
+  ]
+}

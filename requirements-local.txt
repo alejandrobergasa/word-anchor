@@ -1,0 +1,4 @@
+numpy>=1.24
+wordfreq>=3.0
+simplemma>=1.0
+snowballstemmer>=2.2

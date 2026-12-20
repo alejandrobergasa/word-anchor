@@ -10,8 +10,10 @@ Requiere Python 3.10 o superior.
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # en Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-local.txt
 ```
+
+(`requirements.txt` contiene solo las dependencias de la función de OCR de la versión web.)
 
 La **primera ejecución descarga dos modelos** y los guarda en `~/.cache/puente`: fastText `cc.es.300`
 (sus 1.000.000 de palabras más frecuentes, unos 600 MB) y ConceptNet Numberbatch en español (se leen
@@ -346,11 +348,75 @@ En la tabla, **riesgo** ya incluye el factor crítico, mientras que la similitud
 real. Si una palabra empieza a aparecer demasiado, prueba a subir `--margen-minimo` o
 `--suelo-de-ruido`.
 
+## Versión web (Vercel)
+
+La carpeta `web/` es una versión estática que funciona en el navegador, sin el servidor local:
+la página descarga un archivo de vectores precalculado (`web/datos/vectores.bin`, unos 20 MB) y
+calcula en JavaScript la puntuación, el plan de los dos equipos y «Probar una pista», con el mismo
+método y los mismos parámetros por defecto que `buscador.py`, `planificador.py` y `verificacion.py`
+(el port está en `web/js/`). No usa el modo de modelo de lenguaje.
+
+- **Tablero**: 25 casillas editables; pinceles de color (azul, rojo, neutral, asesino), casillas
+  descubiertas, «✓ Acertadas» en cada pista del plan (marca su grupo como descubierto y vuelve a
+  planificar), girar colores o palabras 90°, ejemplos (los de `ejemplos/`; en ellos las 8 primeras
+  palabras de `evitar` se toman como rojas) y guardado automático en el navegador.
+- **Equipos**: para el azul, objetivos = azules sin descubrir, evitar = rojas y neutrales sin
+  descubrir, críticas = el asesino; para el rojo, al revés.
+- **Foto del tablero**: la página reduce la foto (1600 px) y la envía a la función
+  `api/leer_tablero.py`, que la lee con RapidOCR (copiado en `api/_vendor`) y coloca cada palabra
+  en su casilla. El OCR no siempre lee las tildes; la página usa la forma más frecuente del modelo
+  ("LAPIZ" → "lápiz"). Revisa las palabras tachadas.
+- **Foto de la carta**: se lee en el navegador (`web/js/carta.js`): se clasifica cada píxel por su
+  tono, se localiza la cuadrícula y se vota el color del centro de cada casilla. Si la carta estaba
+  girada respecto al tablero, usa «Girar colores».
+- **Contraseña**: `middleware.js` pide el usuario y la contraseña de las variables de entorno
+  `SITE_USER` y `SITE_PASSWORD`. Para cambiarlos: Vercel → proyecto word-anchor → Settings →
+  Environment Variables → Edit, y vuelve a desplegar (Deployments → ⋯ → Redeploy). Sin `SITE_USER`
+  vale cualquier usuario; sin `SITE_PASSWORD` el sitio queda abierto.
+
+### Regenerar el archivo de vectores
+
+Hace falta el caché local de los modelos (se crea la primera vez que se ejecuta `puente.py`):
+
+```powershell
+.venv\Scripts\activate
+python exportar_web.py --referencia
+node tests/test_port_web.mjs
+git add web/datos/vectores.bin tests/referencia_planes.json
+git commit -m "Regenerar vectores de la web"
+git push
+```
+
+`exportar_web.py` exporta las candidatas (las mismas que usa `puente.py` con las opciones por
+defecto) y las 30.000 palabras más frecuentes de fastText (`--frecuentes`), además de las de
+`ejemplos/` y `web/palabras_extra.txt` (añade ahí palabras de tablero poco frecuentes). Los vectores
+van ya combinados (fastText + Numberbatch) y corregidos como en `EspacioSemantico`, cuantizados a
+int8 con una escala por palabra; el archivo incluye también la lista de palabras, sus raíces (para
+el filtro de parentesco) y qué palabra se elige al buscar sin tildes. Con `--referencia` guarda en
+`tests/referencia_planes.json` los planes de los ejemplos calculados en Python sin cuantizar.
+
+`tests/test_port_web.mjs` comprueba que el plan de JavaScript coincide con el de Python. Con los
+mismos vectores cuantizados (`tests/test_port_web.py` lo hace en modo `--estricto`) debe coincidir
+exactamente; frente a Python sin cuantizar, una pista puede cambiar cuando está justo en el límite de
+validez o hay un casi empate, y el test explica cada diferencia.
+
+### Desplegar
+
+El proyecto de Vercel está conectado al repositorio: cada push despliega solo (la rama `main` en
+producción y las demás como vista previa). La configuración está en `vercel.json`: la carpeta
+`web/` se sirve tal cual y `api/leer_tablero.py` es la única función Python
+(dependencias en `requirements.txt`).
+
+Para probarla en local sin Vercel: `python -m http.server -d web` sirve la página (todo menos la
+foto del tablero).
+
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -t .
 ```
+
+`tests/test_port_web.py` se salta si no hay Node.js o `web/datos/vectores.bin`.
 
 ## Estructura
 
@@ -368,3 +434,8 @@ python -m unittest discover -s tests -t .
 | `asociaciones.py` | Bono de asociación (SWOW + modelo de lenguaje) |
 | `llm.py` | Cliente de DeepSeek con caché en disco |
 | `texto.py` | Normalización de tildes y parentesco entre palabras |
+| `exportar_web.py` | Genera el archivo de vectores de la web y la referencia de los ejemplos |
+| `espacio_web.py` | Lee el archivo de vectores de la web desde Python (para los tests) |
+| `web/` | Versión web: `index.html`, `js/` (port del método, interfaz, carta de colores) |
+| `api/leer_tablero.py`, `api/_ocr.py` | Función de Vercel: OCR de la foto del tablero |
+| `middleware.js` | Contraseña del sitio (`SITE_PASSWORD`) |

@@ -1,4 +1,10 @@
-numpy>=1.24
-wordfreq>=3.0
-simplemma>=1.0
-snowballstemmer>=2.2
+# Dependencias de la función de Vercel /api/leer_tablero (OCR de la foto del tablero).
+# Las de la herramienta de línea de comandos (puente.py, exportar_web.py) están en requirements-local.txt.
+numpy>=1.24,<3
+onnxruntime>=1.17
+opencv-python-headless>=4.8
+pyclipper>=1.2
+shapely>=2.0
+PyYAML>=6.0
+Pillow>=10.0
+six>=1.15

@@ -1,0 +1,3901 @@
+{
+ "parametros": {
+  "margen_minimo": 0.05,
+  "tamano_maximo_subconjunto": 4,
+  "factor_critico": 3.0,
+  "suelo_de_ruido": 0.1,
+  "peso_cobertura": 3.0,
+  "peso_media": 0.35,
+  "cantidad_resultados": 10,
+  "tamano_ideal": 3
+ },
+ "casos": [
+  {
+   "nombre": "partida_01",
+   "objetivo": [
+    "rey",
+    "caballo",
+    "espada",
+    "bruja",
+    "mago",
+    "fuego",
+    "escudo",
+    "torre",
+    "veneno"
+   ],
+   "evitar": [
+    "avión",
+    "cámara",
+    "isla",
+    "hoja",
+    "guante",
+    "teatro",
+    "cohete",
+    "jirafa",
+    "pastel",
+    "bandera",
+    "sombrero",
+    "carta",
+    "lápiz",
+    "cama",
+    "iglesia"
+   ],
+   "criticas": [
+    "espía"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "jinete",
+       "objetivos_cubiertos": [
+        "caballo",
+        "espada",
+        "mago"
+       ],
+       "cercania": 0.279967,
+       "riesgo": 0.095216,
+       "puntuacion": 4.988264,
+       "palabra_peligrosa": "sombrero",
+       "similitud_peligrosa": 0.095216,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "dragón",
+       "fuerza"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "sombrero",
+      "similitud_del_error": 0.095216
+     },
+     {
+      "pista": {
+       "palabra": "reina",
+       "objetivos_cubiertos": [
+        "rey",
+        "bruja",
+        "torre"
+       ],
+       "cercania": 0.263515,
+       "riesgo": 0.140262,
+       "puntuacion": 3.327828,
+       "palabra_peligrosa": "isla",
+       "similitud_peligrosa": 0.140262,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "isla",
+      "similitud_del_error": 0.140262
+     },
+     {
+      "pista": {
+       "palabra": "daño",
+       "objetivos_cubiertos": [
+        "veneno",
+        "fuego",
+        "escudo"
+       ],
+       "cercania": 0.165495,
+       "riesgo": 0.054701,
+       "puntuacion": 2.991454,
+       "palabra_peligrosa": "avión",
+       "similitud_peligrosa": 0.054701,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "avión",
+      "similitud_del_error": 0.054701
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "hechizo",
+     "objetivos_cubiertos": [
+      "mago",
+      "bruja",
+      "veneno",
+      "espada"
+     ],
+     "cercania": 0.243618,
+     "riesgo": 0.115414,
+     "puntuacion": 8.205048,
+     "palabra_peligrosa": "carta",
+     "similitud_peligrosa": 0.115414,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "dragón",
+     "objetivos_cubiertos": [
+      "bruja",
+      "espada",
+      "mago",
+      "caballo"
+     ],
+     "cercania": 0.26544,
+     "riesgo": 0.142432,
+     "puntuacion": 7.872549,
+     "palabra_peligrosa": "cohete",
+     "similitud_peligrosa": 0.142432,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "maestre",
+     "objetivos_cubiertos": [
+      "mago",
+      "espada",
+      "rey",
+      "bruja"
+     ],
+     "cercania": 0.136691,
+     "riesgo": 0.023259,
+     "puntuacion": 7.259622,
+     "palabra_peligrosa": "teatro",
+     "similitud_peligrosa": 0.023259,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "maldición",
+     "objetivos_cubiertos": [
+      "bruja",
+      "mago",
+      "veneno",
+      "espada"
+     ],
+     "cercania": 0.200997,
+     "riesgo": 0.095423,
+     "puntuacion": 6.756718,
+     "palabra_peligrosa": "guante",
+     "similitud_peligrosa": 0.095423,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "amuleto",
+     "objetivos_cubiertos": [
+      "mago",
+      "escudo",
+      "bruja",
+      "espada"
+     ],
+     "cercania": 0.242266,
+     "riesgo": 0.156378,
+     "puntuacion": 5.496841,
+     "palabra_peligrosa": "sombrero",
+     "similitud_peligrosa": 0.156378,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "hechicero",
+     "objetivos_cubiertos": [
+      "mago",
+      "bruja",
+      "espada"
+     ],
+     "cercania": 0.335739,
+     "riesgo": 0.149768,
+     "puntuacion": 5.021236,
+     "palabra_peligrosa": "espía",
+     "similitud_peligrosa": 0.049923,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "jinete",
+     "objetivos_cubiertos": [
+      "caballo",
+      "espada",
+      "mago"
+     ],
+     "cercania": 0.279967,
+     "riesgo": 0.095216,
+     "puntuacion": 4.988264,
+     "palabra_peligrosa": "sombrero",
+     "similitud_peligrosa": 0.095216,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "flanco",
+     "objetivos_cubiertos": [
+      "escudo",
+      "caballo",
+      "fuego",
+      "torre"
+     ],
+     "cercania": 0.110874,
+     "riesgo": 0.040146,
+     "puntuacion": 4.526566,
+     "palabra_peligrosa": "bandera",
+     "similitud_peligrosa": 0.040146,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "fuerza",
+     "objetivos_cubiertos": [
+      "espada",
+      "caballo",
+      "escudo",
+      "mago"
+     ],
+     "cercania": 0.127287,
+     "riesgo": 0.061632,
+     "puntuacion": 4.201927,
+     "palabra_peligrosa": "guante",
+     "similitud_peligrosa": 0.061632,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "demonio",
+     "objetivos_cubiertos": [
+      "bruja",
+      "mago",
+      "veneno"
+     ],
+     "cercania": 0.237794,
+     "riesgo": 0.083446,
+     "puntuacion": 4.167408,
+     "palabra_peligrosa": "iglesia",
+     "similitud_peligrosa": 0.083446,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "jinete",
+     "orden": [
+      [
+       "caballo",
+       "objetivo",
+       0.721184
+      ],
+      [
+       "espada",
+       "objetivo",
+       0.224885
+      ],
+      [
+       "mago",
+       "objetivo",
+       0.221207
+      ],
+      [
+       "bruja",
+       "objetivo",
+       0.115317
+      ],
+      [
+       "rey",
+       "objetivo",
+       0.111008
+      ],
+      [
+       "escudo",
+       "objetivo",
+       0.098967
+      ],
+      [
+       "sombrero",
+       "evitar",
+       0.095216
+      ],
+      [
+       "jirafa",
+       "evitar",
+       0.058433
+      ],
+      [
+       "bandera",
+       "evitar",
+       0.043775
+      ],
+      [
+       "cohete",
+       "evitar",
+       0.039423
+      ],
+      [
+       "avión",
+       "evitar",
+       0.019359
+      ],
+      [
+       "guante",
+       "evitar",
+       0.017665
+      ],
+      [
+       "fuego",
+       "objetivo",
+       0.014754
+      ],
+      [
+       "cama",
+       "evitar",
+       0.002223
+      ],
+      [
+       "torre",
+       "objetivo",
+       -0.001113
+      ],
+      [
+       "espía",
+       "crítica",
+       -0.017141
+      ],
+      [
+       "hoja",
+       "evitar",
+       -0.025106
+      ],
+      [
+       "teatro",
+       "evitar",
+       -0.029361
+      ],
+      [
+       "cámara",
+       "evitar",
+       -0.04043
+      ],
+      [
+       "carta",
+       "evitar",
+       -0.047939
+      ],
+      [
+       "lápiz",
+       "evitar",
+       -0.056986
+      ],
+      [
+       "veneno",
+       "objetivo",
+       -0.068447
+      ],
+      [
+       "pastel",
+       "evitar",
+       -0.121579
+      ],
+      [
+       "isla",
+       "evitar",
+       -0.122155
+      ],
+      [
+       "iglesia",
+       "evitar",
+       -0.130318
+      ]
+     ]
+    },
+    {
+     "pista": "reina",
+     "orden": [
+      [
+       "rey",
+       "objetivo",
+       0.748559
+      ],
+      [
+       "bruja",
+       "objetivo",
+       0.20978
+      ],
+      [
+       "torre",
+       "objetivo",
+       0.197881
+      ],
+      [
+       "isla",
+       "evitar",
+       0.140262
+      ],
+      [
+       "mago",
+       "objetivo",
+       0.1317
+      ],
+      [
+       "cama",
+       "evitar",
+       0.112198
+      ],
+      [
+       "jirafa",
+       "evitar",
+       0.093748
+      ],
+      [
+       "caballo",
+       "objetivo",
+       0.093202
+      ],
+      [
+       "bandera",
+       "evitar",
+       0.045905
+      ],
+      [
+       "espía",
+       "crítica",
+       0.043875
+      ],
+      [
+       "pastel",
+       "evitar",
+       0.027369
+      ],
+      [
+       "hoja",
+       "evitar",
+       0.020042
+      ],
+      [
+       "veneno",
+       "objetivo",
+       0.019352
+      ],
+      [
+       "iglesia",
+       "evitar",
+       0.015008
+      ],
+      [
+       "carta",
+       "evitar",
+       0.007399
+      ],
+      [
+       "espada",
+       "objetivo",
+       0.002964
+      ],
+      [
+       "cámara",
+       "evitar",
+       -0.011437
+      ],
+      [
+       "escudo",
+       "objetivo",
+       -0.016504
+      ],
+      [
+       "guante",
+       "evitar",
+       -0.024045
+      ],
+      [
+       "teatro",
+       "evitar",
+       -0.024312
+      ],
+      [
+       "cohete",
+       "evitar",
+       -0.050719
+      ],
+      [
+       "sombrero",
+       "evitar",
+       -0.068183
+      ],
+      [
+       "avión",
+       "evitar",
+       -0.07538
+      ],
+      [
+       "fuego",
+       "objetivo",
+       -0.092332
+      ],
+      [
+       "lápiz",
+       "evitar",
+       -0.099387
+      ]
+     ]
+    },
+    {
+     "pista": "daño",
+     "orden": [
+      [
+       "veneno",
+       "objetivo",
+       0.23054
+      ],
+      [
+       "fuego",
+       "objetivo",
+       0.177812
+      ],
+      [
+       "escudo",
+       "objetivo",
+       0.153723
+      ],
+      [
+       "mago",
+       "objetivo",
+       0.084504
+      ],
+      [
+       "avión",
+       "evitar",
+       0.054701
+      ],
+      [
+       "espada",
+       "objetivo",
+       0.054418
+      ],
+      [
+       "cohete",
+       "evitar",
+       0.040879
+      ],
+      [
+       "teatro",
+       "evitar",
+       0.026202
+      ],
+      [
+       "bruja",
+       "objetivo",
+       0.025668
+      ],
+      [
+       "iglesia",
+       "evitar",
+       0.02021
+      ],
+      [
+       "guante",
+       "evitar",
+       0.015284
+      ],
+      [
+       "pastel",
+       "evitar",
+       0.000762
+      ],
+      [
+       "carta",
+       "evitar",
+       0.000383
+      ],
+      [
+       "torre",
+       "objetivo",
+       -0.001251
+      ],
+      [
+       "sombrero",
+       "evitar",
+       -0.008837
+      ],
+      [
+       "hoja",
+       "evitar",
+       -0.010802
+      ],
+      [
+       "caballo",
+       "objetivo",
+       -0.021095
+      ],
+      [
+       "cama",
+       "evitar",
+       -0.031479
+      ],
+      [
+       "espía",
+       "crítica",
+       -0.032495
+      ],
+      [
+       "isla",
+       "evitar",
+       -0.03523
+      ],
+      [
+       "rey",
+       "objetivo",
+       -0.044603
+      ],
+      [
+       "lápiz",
+       "evitar",
+       -0.05263
+      ],
+      [
+       "cámara",
+       "evitar",
+       -0.06597
+      ],
+      [
+       "bandera",
+       "evitar",
+       -0.068233
+      ],
+      [
+       "jirafa",
+       "evitar",
+       -0.088252
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "partida_02",
+   "objetivo": [
+    "hospital",
+    "enfermera",
+    "bata",
+    "jeringa",
+    "fiebre",
+    "ambulancia",
+    "vacuna",
+    "hueso",
+    "pastilla"
+   ],
+   "evitar": [
+    "montaña",
+    "zapato",
+    "pirata",
+    "cuchara",
+    "globo",
+    "nieve",
+    "cine",
+    "tambor",
+    "camello",
+    "puerta",
+    "isla",
+    "estrella",
+    "manzana",
+    "carretera",
+    "ventana"
+   ],
+   "criticas": [
+    "bomba"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "médico",
+       "objetivos_cubiertos": [
+        "enfermera",
+        "hospital",
+        "ambulancia"
+       ],
+       "cercania": 0.423042,
+       "riesgo": 0.051515,
+       "puntuacion": 10.031213,
+       "palabra_peligrosa": "camello",
+       "similitud_peligrosa": 0.051515,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "clínica",
+       "paciente",
+       "obstetricia"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "camello",
+      "similitud_del_error": 0.051515
+     },
+     {
+      "pista": {
+       "palabra": "antibiótico",
+       "objetivos_cubiertos": [
+        "vacuna",
+        "pastilla",
+        "fiebre"
+       ],
+       "cercania": 0.261387,
+       "riesgo": 0.042716,
+       "puntuacion": 5.904127,
+       "palabra_peligrosa": "camello",
+       "similitud_peligrosa": 0.042716,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "medicamento",
+       "herpes",
+       "migraña"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "camello",
+      "similitud_del_error": 0.042716
+     },
+     {
+      "pista": {
+       "palabra": "sutura",
+       "objetivos_cubiertos": [
+        "jeringa",
+        "hueso",
+        "bata"
+       ],
+       "cercania": 0.145119,
+       "riesgo": 0.053653,
+       "puntuacion": 2.469572,
+       "palabra_peligrosa": "zapato",
+       "similitud_peligrosa": 0.053653,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "zapato",
+      "similitud_del_error": 0.053653
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "médico",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "hospital",
+      "ambulancia",
+      "jeringa"
+     ],
+     "cercania": 0.32224,
+     "riesgo": 0.051515,
+     "puntuacion": 17.326383,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.051515,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "doctor",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "hospital",
+      "ambulancia",
+      "jeringa"
+     ],
+     "cercania": 0.255616,
+     "riesgo": 0.020751,
+     "puntuacion": 15.03136,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.020751,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "clínico",
+     "objetivos_cubiertos": [
+      "hospital",
+      "enfermera",
+      "jeringa",
+      "vacuna"
+     ],
+     "cercania": 0.277502,
+     "riesgo": 0.047287,
+     "puntuacion": 14.733736,
+     "palabra_peligrosa": "cuchara",
+     "similitud_peligrosa": 0.047287,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "medicina",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "hospital",
+      "vacuna",
+      "jeringa"
+     ],
+     "cercania": 0.284354,
+     "riesgo": 0.060311,
+     "puntuacion": 14.338738,
+     "palabra_peligrosa": "montaña",
+     "similitud_peligrosa": 0.060311,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "paciente",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "hospital",
+      "ambulancia",
+      "jeringa"
+     ],
+     "cercania": 0.28977,
+     "riesgo": 0.067518,
+     "puntuacion": 14.224161,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.067518,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "medicamento",
+     "objetivos_cubiertos": [
+      "pastilla",
+      "vacuna",
+      "jeringa",
+      "enfermera"
+     ],
+     "cercania": 0.307975,
+     "riesgo": 0.091305,
+     "puntuacion": 13.866882,
+     "palabra_peligrosa": "zapato",
+     "similitud_peligrosa": 0.091305,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "antibiótico",
+     "objetivos_cubiertos": [
+      "vacuna",
+      "jeringa",
+      "pastilla",
+      "fiebre"
+     ],
+     "cercania": 0.258278,
+     "riesgo": 0.042716,
+     "puntuacion": 13.795973,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.042716,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "tuberculosis",
+     "objetivos_cubiertos": [
+      "vacuna",
+      "fiebre",
+      "hospital",
+      "enfermera"
+     ],
+     "cercania": 0.244662,
+     "riesgo": 0.042141,
+     "puntuacion": 12.961325,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.042141,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "farmacéutico",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "jeringa",
+      "vacuna",
+      "pastilla"
+     ],
+     "cercania": 0.26131,
+     "riesgo": 0.061222,
+     "puntuacion": 12.805621,
+     "palabra_peligrosa": "camello",
+     "similitud_peligrosa": 0.061222,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "obstetricia",
+     "objetivos_cubiertos": [
+      "enfermera",
+      "hospital",
+      "ambulancia",
+      "jeringa"
+     ],
+     "cercania": 0.206426,
+     "riesgo": 0.01118,
+     "puntuacion": 12.49576,
+     "palabra_peligrosa": "cine",
+     "similitud_peligrosa": 0.01118,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "médico",
+     "orden": [
+      [
+       "enfermera",
+       "objetivo",
+       0.624894
+      ],
+      [
+       "hospital",
+       "objetivo",
+       0.495804
+      ],
+      [
+       "ambulancia",
+       "objetivo",
+       0.381253
+      ],
+      [
+       "jeringa",
+       "objetivo",
+       0.258738
+      ],
+      [
+       "bata",
+       "objetivo",
+       0.197594
+      ],
+      [
+       "vacuna",
+       "objetivo",
+       0.180517
+      ],
+      [
+       "fiebre",
+       "objetivo",
+       0.15173
+      ],
+      [
+       "pastilla",
+       "objetivo",
+       0.128532
+      ],
+      [
+       "camello",
+       "evitar",
+       0.051515
+      ],
+      [
+       "cuchara",
+       "evitar",
+       0.027666
+      ],
+      [
+       "montaña",
+       "evitar",
+       0.019182
+      ],
+      [
+       "cine",
+       "evitar",
+       0.016602
+      ],
+      [
+       "pirata",
+       "evitar",
+       0.010603
+      ],
+      [
+       "hueso",
+       "objetivo",
+       0.004967
+      ],
+      [
+       "estrella",
+       "evitar",
+       -0.009737
+      ],
+      [
+       "zapato",
+       "evitar",
+       -0.012023
+      ],
+      [
+       "globo",
+       "evitar",
+       -0.016755
+      ],
+      [
+       "isla",
+       "evitar",
+       -0.021851
+      ],
+      [
+       "carretera",
+       "evitar",
+       -0.028952
+      ],
+      [
+       "nieve",
+       "evitar",
+       -0.04433
+      ],
+      [
+       "bomba",
+       "crítica",
+       -0.058647
+      ],
+      [
+       "tambor",
+       "evitar",
+       -0.060459
+      ],
+      [
+       "manzana",
+       "evitar",
+       -0.070087
+      ],
+      [
+       "puerta",
+       "evitar",
+       -0.070853
+      ],
+      [
+       "ventana",
+       "evitar",
+       -0.077033
+      ]
+     ]
+    },
+    {
+     "pista": "antibiótico",
+     "orden": [
+      [
+       "vacuna",
+       "objetivo",
+       0.425951
+      ],
+      [
+       "jeringa",
+       "objetivo",
+       0.273474
+      ],
+      [
+       "pastilla",
+       "objetivo",
+       0.26533
+      ],
+      [
+       "fiebre",
+       "objetivo",
+       0.235745
+      ],
+      [
+       "enfermera",
+       "objetivo",
+       0.198712
+      ],
+      [
+       "hospital",
+       "objetivo",
+       0.186479
+      ],
+      [
+       "ambulancia",
+       "objetivo",
+       0.100874
+      ],
+      [
+       "bata",
+       "objetivo",
+       0.046281
+      ],
+      [
+       "camello",
+       "evitar",
+       0.042716
+      ],
+      [
+       "cuchara",
+       "evitar",
+       0.032104
+      ],
+      [
+       "hueso",
+       "objetivo",
+       0.03083
+      ],
+      [
+       "cine",
+       "evitar",
+       0.022277
+      ],
+      [
+       "manzana",
+       "evitar",
+       0.019788
+      ],
+      [
+       "zapato",
+       "evitar",
+       -0.024992
+      ],
+      [
+       "bomba",
+       "crítica",
+       -0.029823
+      ],
+      [
+       "globo",
+       "evitar",
+       -0.035338
+      ],
+      [
+       "isla",
+       "evitar",
+       -0.035626
+      ],
+      [
+       "estrella",
+       "evitar",
+       -0.035948
+      ],
+      [
+       "pirata",
+       "evitar",
+       -0.044278
+      ],
+      [
+       "carretera",
+       "evitar",
+       -0.049044
+      ],
+      [
+       "tambor",
+       "evitar",
+       -0.070735
+      ],
+      [
+       "nieve",
+       "evitar",
+       -0.072633
+      ],
+      [
+       "ventana",
+       "evitar",
+       -0.098277
+      ],
+      [
+       "montaña",
+       "evitar",
+       -0.110481
+      ],
+      [
+       "puerta",
+       "evitar",
+       -0.114047
+      ]
+     ]
+    },
+    {
+     "pista": "sutura",
+     "orden": [
+      [
+       "jeringa",
+       "objetivo",
+       0.251212
+      ],
+      [
+       "enfermera",
+       "objetivo",
+       0.179431
+      ],
+      [
+       "hueso",
+       "objetivo",
+       0.177002
+      ],
+      [
+       "hospital",
+       "objetivo",
+       0.158406
+      ],
+      [
+       "bata",
+       "objetivo",
+       0.124122
+      ],
+      [
+       "ambulancia",
+       "objetivo",
+       0.117953
+      ],
+      [
+       "vacuna",
+       "objetivo",
+       0.060047
+      ],
+      [
+       "zapato",
+       "evitar",
+       0.053653
+      ],
+      [
+       "cuchara",
+       "evitar",
+       0.030352
+      ],
+      [
+       "cine",
+       "evitar",
+       0.027278
+      ],
+      [
+       "pastilla",
+       "objetivo",
+       0.026836
+      ],
+      [
+       "camello",
+       "evitar",
+       0.024036
+      ],
+      [
+       "carretera",
+       "evitar",
+       -0.000872
+      ],
+      [
+       "tambor",
+       "evitar",
+       -0.001192
+      ],
+      [
+       "globo",
+       "evitar",
+       -0.002203
+      ],
+      [
+       "puerta",
+       "evitar",
+       -0.003049
+      ],
+      [
+       "ventana",
+       "evitar",
+       -0.015786
+      ],
+      [
+       "estrella",
+       "evitar",
+       -0.038946
+      ],
+      [
+       "isla",
+       "evitar",
+       -0.041506
+      ],
+      [
+       "nieve",
+       "evitar",
+       -0.046716
+      ],
+      [
+       "fiebre",
+       "objetivo",
+       -0.062187
+      ],
+      [
+       "pirata",
+       "evitar",
+       -0.063372
+      ],
+      [
+       "manzana",
+       "evitar",
+       -0.0776
+      ],
+      [
+       "montaña",
+       "evitar",
+       -0.093497
+      ],
+      [
+       "bomba",
+       "crítica",
+       -0.101035
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "partida_03",
+   "objetivo": [
+    "selva",
+    "elefante",
+    "mono",
+    "serpiente",
+    "loro",
+    "río",
+    "cocodrilo",
+    "tribu",
+    "mapa"
+   ],
+   "evitar": [
+    "biblioteca",
+    "cuchillo",
+    "piano",
+    "luna",
+    "casco",
+    "hotel",
+    "perro",
+    "ciudad",
+    "ropa",
+    "pelota",
+    "caja",
+    "avión",
+    "queso",
+    "mesa",
+    "pluma"
+   ],
+   "criticas": [
+    "veneno"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "tortuga",
+       "objetivos_cubiertos": [
+        "cocodrilo",
+        "serpiente",
+        "elefante"
+       ],
+       "cercania": 0.351159,
+       "riesgo": 0.184149,
+       "puntuacion": 4.509253,
+       "palabra_peligrosa": "perro",
+       "similitud_peligrosa": 0.184149,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "jirafa",
+       "caimán",
+       "fósil"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "perro",
+      "similitud_del_error": 0.184149
+     },
+     {
+      "pista": {
+       "palabra": "sendero",
+       "objetivos_cubiertos": [
+        "río",
+        "mapa",
+        "selva"
+       ],
+       "cercania": 0.218184,
+       "riesgo": 0.055601,
+       "puntuacion": 4.389729,
+       "palabra_peligrosa": "luna",
+       "similitud_peligrosa": 0.055601,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "senda",
+       "vegetación",
+       "páramo"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "luna",
+      "similitud_del_error": 0.055601
+     },
+     {
+      "pista": {
+       "palabra": "quechua",
+       "objetivos_cubiertos": [
+        "tribu",
+        "loro",
+        "mono"
+       ],
+       "cercania": 0.12727,
+       "riesgo": 0.034398,
+       "puntuacion": 2.507541,
+       "palabra_peligrosa": "ropa",
+       "similitud_peligrosa": 0.034398,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "ropa",
+      "similitud_del_error": 0.034398
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "africano",
+     "objetivos_cubiertos": [
+      "elefante",
+      "tribu",
+      "selva",
+      "cocodrilo"
+     ],
+     "cercania": 0.170245,
+     "riesgo": 0.052703,
+     "puntuacion": 7.522718,
+     "palabra_peligrosa": "ciudad",
+     "similitud_peligrosa": 0.052703,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "aborigen",
+     "objetivos_cubiertos": [
+      "tribu",
+      "selva",
+      "cocodrilo",
+      "serpiente"
+     ],
+     "cercania": 0.156032,
+     "riesgo": 0.042995,
+     "puntuacion": 7.234375,
+     "palabra_peligrosa": "ciudad",
+     "similitud_peligrosa": 0.042995,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "jirafa",
+     "objetivos_cubiertos": [
+      "elefante",
+      "cocodrilo",
+      "mono",
+      "serpiente"
+     ],
+     "cercania": 0.297651,
+     "riesgo": 0.185901,
+     "puntuacion": 7.152017,
+     "palabra_peligrosa": "perro",
+     "similitud_peligrosa": 0.185901,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "tortuga",
+     "objetivos_cubiertos": [
+      "cocodrilo",
+      "serpiente",
+      "elefante",
+      "loro"
+     ],
+     "cercania": 0.295316,
+     "riesgo": 0.184149,
+     "puntuacion": 7.114665,
+     "palabra_peligrosa": "perro",
+     "similitud_peligrosa": 0.184149,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "indígena",
+     "objetivos_cubiertos": [
+      "tribu",
+      "selva",
+      "serpiente",
+      "cocodrilo"
+     ],
+     "cercania": 0.15973,
+     "riesgo": 0.04947,
+     "puntuacion": 7.056588,
+     "palabra_peligrosa": "ciudad",
+     "similitud_peligrosa": 0.04947,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "gorila",
+     "objetivos_cubiertos": [
+      "elefante",
+      "mono",
+      "cocodrilo",
+      "selva"
+     ],
+     "cercania": 0.302834,
+     "riesgo": 0.205019,
+     "puntuacion": 6.260176,
+     "palabra_peligrosa": "perro",
+     "similitud_peligrosa": 0.205019,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "quechua",
+     "objetivos_cubiertos": [
+      "tribu",
+      "selva",
+      "loro",
+      "mono"
+     ],
+     "cercania": 0.129365,
+     "riesgo": 0.034398,
+     "puntuacion": 6.077851,
+     "palabra_peligrosa": "ropa",
+     "similitud_peligrosa": 0.034398,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "deforestación",
+     "objetivos_cubiertos": [
+      "selva",
+      "río",
+      "elefante",
+      "cocodrilo"
+     ],
+     "cercania": 0.138374,
+     "riesgo": 0.045016,
+     "puntuacion": 5.974957,
+     "palabra_peligrosa": "ciudad",
+     "similitud_peligrosa": 0.045016,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "fósil",
+     "objetivos_cubiertos": [
+      "cocodrilo",
+      "elefante",
+      "serpiente",
+      "mapa"
+     ],
+     "cercania": 0.13899,
+     "riesgo": 0.046729,
+     "puntuacion": 5.904681,
+     "palabra_peligrosa": "hotel",
+     "similitud_peligrosa": 0.046729,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "leopardo",
+     "objetivos_cubiertos": [
+      "cocodrilo",
+      "elefante",
+      "serpiente",
+      "mono"
+     ],
+     "cercania": 0.31583,
+     "riesgo": 0.224045,
+     "puntuacion": 5.874248,
+     "palabra_peligrosa": "perro",
+     "similitud_peligrosa": 0.224045,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "tortuga",
+     "orden": [
+      [
+       "cocodrilo",
+       "objetivo",
+       0.390574
+      ],
+      [
+       "serpiente",
+       "objetivo",
+       0.360069
+      ],
+      [
+       "elefante",
+       "objetivo",
+       0.343805
+      ],
+      [
+       "loro",
+       "objetivo",
+       0.270579
+      ],
+      [
+       "perro",
+       "evitar",
+       0.184149
+      ],
+      [
+       "mono",
+       "objetivo",
+       0.166814
+      ],
+      [
+       "tribu",
+       "objetivo",
+       0.110106
+      ],
+      [
+       "selva",
+       "objetivo",
+       0.096744
+      ],
+      [
+       "pluma",
+       "evitar",
+       0.081711
+      ],
+      [
+       "luna",
+       "evitar",
+       0.070599
+      ],
+      [
+       "río",
+       "objetivo",
+       0.058411
+      ],
+      [
+       "pelota",
+       "evitar",
+       0.053457
+      ],
+      [
+       "biblioteca",
+       "evitar",
+       0.039981
+      ],
+      [
+       "caja",
+       "evitar",
+       0.039319
+      ],
+      [
+       "casco",
+       "evitar",
+       0.03825
+      ],
+      [
+       "mapa",
+       "objetivo",
+       0.033635
+      ],
+      [
+       "veneno",
+       "crítica",
+       0.015722
+      ],
+      [
+       "mesa",
+       "evitar",
+       -0.000831
+      ],
+      [
+       "ciudad",
+       "evitar",
+       -0.019334
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.025013
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.045332
+      ],
+      [
+       "ropa",
+       "evitar",
+       -0.050748
+      ],
+      [
+       "avión",
+       "evitar",
+       -0.085079
+      ],
+      [
+       "hotel",
+       "evitar",
+       -0.094166
+      ],
+      [
+       "cuchillo",
+       "evitar",
+       -0.097366
+      ]
+     ]
+    },
+    {
+     "pista": "sendero",
+     "orden": [
+      [
+       "río",
+       "objetivo",
+       0.258887
+      ],
+      [
+       "mapa",
+       "objetivo",
+       0.229664
+      ],
+      [
+       "selva",
+       "objetivo",
+       0.210243
+      ],
+      [
+       "luna",
+       "evitar",
+       0.055601
+      ],
+      [
+       "serpiente",
+       "objetivo",
+       0.054559
+      ],
+      [
+       "hotel",
+       "evitar",
+       0.051961
+      ],
+      [
+       "perro",
+       "evitar",
+       0.029886
+      ],
+      [
+       "tribu",
+       "objetivo",
+       0.022695
+      ],
+      [
+       "cuchillo",
+       "evitar",
+       0.015107
+      ],
+      [
+       "veneno",
+       "crítica",
+       0.014259
+      ],
+      [
+       "casco",
+       "evitar",
+       0.010576
+      ],
+      [
+       "elefante",
+       "objetivo",
+       0.004814
+      ],
+      [
+       "biblioteca",
+       "evitar",
+       -0.00744
+      ],
+      [
+       "avión",
+       "evitar",
+       -0.019538
+      ],
+      [
+       "pelota",
+       "evitar",
+       -0.026999
+      ],
+      [
+       "cocodrilo",
+       "objetivo",
+       -0.029608
+      ],
+      [
+       "ropa",
+       "evitar",
+       -0.030043
+      ],
+      [
+       "ciudad",
+       "evitar",
+       -0.03149
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.039642
+      ],
+      [
+       "mono",
+       "objetivo",
+       -0.044781
+      ],
+      [
+       "pluma",
+       "evitar",
+       -0.048602
+      ],
+      [
+       "mesa",
+       "evitar",
+       -0.05016
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.060876
+      ],
+      [
+       "caja",
+       "evitar",
+       -0.067889
+      ],
+      [
+       "loro",
+       "objetivo",
+       -0.079613
+      ]
+     ]
+    },
+    {
+     "pista": "quechua",
+     "orden": [
+      [
+       "tribu",
+       "objetivo",
+       0.212889
+      ],
+      [
+       "selva",
+       "objetivo",
+       0.173502
+      ],
+      [
+       "loro",
+       "objetivo",
+       0.12054
+      ],
+      [
+       "mono",
+       "objetivo",
+       0.115265
+      ],
+      [
+       "río",
+       "objetivo",
+       0.076258
+      ],
+      [
+       "serpiente",
+       "objetivo",
+       0.076038
+      ],
+      [
+       "ropa",
+       "evitar",
+       0.034398
+      ],
+      [
+       "ciudad",
+       "evitar",
+       0.006719
+      ],
+      [
+       "cocodrilo",
+       "objetivo",
+       -0.003162
+      ],
+      [
+       "veneno",
+       "crítica",
+       -0.022992
+      ],
+      [
+       "luna",
+       "evitar",
+       -0.023325
+      ],
+      [
+       "perro",
+       "evitar",
+       -0.023969
+      ],
+      [
+       "avión",
+       "evitar",
+       -0.024869
+      ],
+      [
+       "casco",
+       "evitar",
+       -0.032903
+      ],
+      [
+       "cuchillo",
+       "evitar",
+       -0.033919
+      ],
+      [
+       "hotel",
+       "evitar",
+       -0.043417
+      ],
+      [
+       "mapa",
+       "objetivo",
+       -0.044682
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.051607
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.053358
+      ],
+      [
+       "pelota",
+       "evitar",
+       -0.059053
+      ],
+      [
+       "mesa",
+       "evitar",
+       -0.065184
+      ],
+      [
+       "elefante",
+       "objetivo",
+       -0.070814
+      ],
+      [
+       "biblioteca",
+       "evitar",
+       -0.075258
+      ],
+      [
+       "pluma",
+       "evitar",
+       -0.07776
+      ],
+      [
+       "caja",
+       "evitar",
+       -0.089382
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "partida_04",
+   "objetivo": [
+    "cohete",
+    "planeta",
+    "astronauta",
+    "estrella",
+    "telescopio",
+    "alien",
+    "órbita",
+    "gravedad",
+    "robot"
+   ],
+   "evitar": [
+    "pan",
+    "caballo",
+    "playa",
+    "sombrero",
+    "tijera",
+    "orquesta",
+    "campana",
+    "tigre",
+    "sandía",
+    "bicicleta",
+    "granja",
+    "rey",
+    "pato",
+    "lago",
+    "cuaderno"
+   ],
+   "criticas": [
+    "agujero"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "constelación",
+       "objetivos_cubiertos": [
+        "estrella",
+        "órbita",
+        "telescopio"
+       ],
+       "cercania": 0.3463,
+       "riesgo": 0.081446,
+       "puntuacion": 7.15106,
+       "palabra_peligrosa": "agujero",
+       "similitud_peligrosa": 0.027149,
+       "peligrosa_es_critica": true
+      },
+      "alternativas": [
+       "luna",
+       "capricornio",
+       "celeste"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "tigre",
+      "similitud_del_error": 0.073117
+     },
+     {
+      "pista": {
+       "palabra": "terrestre",
+       "objetivos_cubiertos": [
+        "planeta",
+        "alien",
+        "astronauta"
+       ],
+       "cercania": 0.345762,
+       "riesgo": 0.119205,
+       "puntuacion": 6.117034,
+       "palabra_peligrosa": "agujero",
+       "similitud_peligrosa": 0.039735,
+       "peligrosa_es_critica": true
+      },
+      "alternativas": [
+       "marciano",
+       "extraterrestre",
+       "terrenal"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "lago",
+      "similitud_del_error": 0.064394
+     },
+     {
+      "pista": {
+       "palabra": "reactor",
+       "objetivos_cubiertos": [
+        "cohete",
+        "robot",
+        "gravedad"
+       ],
+       "cercania": 0.174155,
+       "riesgo": 0.05809,
+       "puntuacion": 3.133769,
+       "palabra_peligrosa": "lago",
+       "similitud_peligrosa": 0.05809,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "lago",
+      "similitud_del_error": 0.05809
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "constelación",
+     "objetivos_cubiertos": [
+      "estrella",
+      "órbita",
+      "planeta",
+      "telescopio"
+     ],
+     "cercania": 0.341423,
+     "riesgo": 0.081446,
+     "puntuacion": 16.638527,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.027149,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "terrestre",
+     "objetivos_cubiertos": [
+      "planeta",
+      "órbita",
+      "alien",
+      "astronauta"
+     ],
+     "cercania": 0.342767,
+     "riesgo": 0.119205,
+     "puntuacion": 14.307968,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.039735,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "luna",
+     "objetivos_cubiertos": [
+      "órbita",
+      "planeta",
+      "estrella",
+      "astronauta"
+     ],
+     "cercania": 0.36071,
+     "riesgo": 0.169692,
+     "puntuacion": 12.225161,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.056564,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "terrenal",
+     "objetivos_cubiertos": [
+      "planeta",
+      "órbita",
+      "alien",
+      "astronauta"
+     ],
+     "cercania": 0.245091,
+     "riesgo": 0.063997,
+     "puntuacion": 11.589985,
+     "palabra_peligrosa": "granja",
+     "similitud_peligrosa": 0.063997,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "astral",
+     "objetivos_cubiertos": [
+      "planeta",
+      "estrella",
+      "órbita",
+      "alien"
+     ],
+     "cercania": 0.260087,
+     "riesgo": 0.080125,
+     "puntuacion": 11.517532,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.026708,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "satélite",
+     "objetivos_cubiertos": [
+      "órbita",
+      "telescopio",
+      "planeta",
+      "astronauta"
+     ],
+     "cercania": 0.364734,
+     "riesgo": 0.212477,
+     "puntuacion": 9.744485,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.070826,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "marciano",
+     "objetivos_cubiertos": [
+      "astronauta",
+      "planeta",
+      "alien",
+      "órbita"
+     ],
+     "cercania": 0.394876,
+     "riesgo": 0.245944,
+     "puntuacion": 9.531639,
+     "palabra_peligrosa": "agujero",
+     "similitud_peligrosa": 0.081981,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "capricornio",
+     "objetivos_cubiertos": [
+      "planeta",
+      "órbita",
+      "estrella",
+      "telescopio"
+     ],
+     "cercania": 0.232887,
+     "riesgo": 0.08501,
+     "puntuacion": 9.464122,
+     "palabra_peligrosa": "tigre",
+     "similitud_peligrosa": 0.08501,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "misión",
+     "objetivos_cubiertos": [
+      "astronauta",
+      "órbita",
+      "cohete",
+      "planeta"
+     ],
+     "cercania": 0.208713,
+     "riesgo": 0.070092,
+     "puntuacion": 8.871745,
+     "palabra_peligrosa": "granja",
+     "similitud_peligrosa": 0.070092,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "celeste",
+     "objetivos_cubiertos": [
+      "estrella",
+      "planeta",
+      "telescopio",
+      "órbita"
+     ],
+     "cercania": 0.209129,
+     "riesgo": 0.070953,
+     "puntuacion": 8.843241,
+     "palabra_peligrosa": "tigre",
+     "similitud_peligrosa": 0.070953,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "constelación",
+     "orden": [
+      [
+       "estrella",
+       "objetivo",
+       0.476236
+      ],
+      [
+       "órbita",
+       "objetivo",
+       0.367537
+      ],
+      [
+       "planeta",
+       "objetivo",
+       0.333285
+      ],
+      [
+       "telescopio",
+       "objetivo",
+       0.323295
+      ],
+      [
+       "cohete",
+       "objetivo",
+       0.21208
+      ],
+      [
+       "astronauta",
+       "objetivo",
+       0.175599
+      ],
+      [
+       "gravedad",
+       "objetivo",
+       0.137789
+      ],
+      [
+       "alien",
+       "objetivo",
+       0.103967
+      ],
+      [
+       "tigre",
+       "evitar",
+       0.073117
+      ],
+      [
+       "pato",
+       "evitar",
+       0.032218
+      ],
+      [
+       "agujero",
+       "crítica",
+       0.027149
+      ],
+      [
+       "caballo",
+       "evitar",
+       0.026381
+      ],
+      [
+       "orquesta",
+       "evitar",
+       0.02056
+      ],
+      [
+       "campana",
+       "evitar",
+       0.012132
+      ],
+      [
+       "robot",
+       "objetivo",
+       0.010051
+      ],
+      [
+       "rey",
+       "evitar",
+       0.008639
+      ],
+      [
+       "sandía",
+       "evitar",
+       0.008245
+      ],
+      [
+       "sombrero",
+       "evitar",
+       -0.015181
+      ],
+      [
+       "granja",
+       "evitar",
+       -0.018832
+      ],
+      [
+       "cuaderno",
+       "evitar",
+       -0.02686
+      ],
+      [
+       "playa",
+       "evitar",
+       -0.028602
+      ],
+      [
+       "lago",
+       "evitar",
+       -0.030255
+      ],
+      [
+       "bicicleta",
+       "evitar",
+       -0.061347
+      ],
+      [
+       "tijera",
+       "evitar",
+       -0.086359
+      ],
+      [
+       "pan",
+       "evitar",
+       -0.09253
+      ]
+     ]
+    },
+    {
+     "pista": "terrestre",
+     "orden": [
+      [
+       "planeta",
+       "objetivo",
+       0.542797
+      ],
+      [
+       "órbita",
+       "objetivo",
+       0.368556
+      ],
+      [
+       "alien",
+       "objetivo",
+       0.350491
+      ],
+      [
+       "astronauta",
+       "objetivo",
+       0.315059
+      ],
+      [
+       "telescopio",
+       "objetivo",
+       0.231581
+      ],
+      [
+       "gravedad",
+       "objetivo",
+       0.21785
+      ],
+      [
+       "cohete",
+       "objetivo",
+       0.168502
+      ],
+      [
+       "estrella",
+       "objetivo",
+       0.161543
+      ],
+      [
+       "robot",
+       "objetivo",
+       0.090855
+      ],
+      [
+       "lago",
+       "evitar",
+       0.064394
+      ],
+      [
+       "bicicleta",
+       "evitar",
+       0.042815
+      ],
+      [
+       "agujero",
+       "crítica",
+       0.039735
+      ],
+      [
+       "playa",
+       "evitar",
+       0.03262
+      ],
+      [
+       "granja",
+       "evitar",
+       0.006721
+      ],
+      [
+       "pan",
+       "evitar",
+       0.006039
+      ],
+      [
+       "tigre",
+       "evitar",
+       0.002855
+      ],
+      [
+       "sandía",
+       "evitar",
+       -0.007047
+      ],
+      [
+       "caballo",
+       "evitar",
+       -0.011823
+      ],
+      [
+       "rey",
+       "evitar",
+       -0.029711
+      ],
+      [
+       "campana",
+       "evitar",
+       -0.041778
+      ],
+      [
+       "orquesta",
+       "evitar",
+       -0.057325
+      ],
+      [
+       "cuaderno",
+       "evitar",
+       -0.061276
+      ],
+      [
+       "pato",
+       "evitar",
+       -0.079885
+      ],
+      [
+       "tijera",
+       "evitar",
+       -0.104717
+      ],
+      [
+       "sombrero",
+       "evitar",
+       -0.133338
+      ]
+     ]
+    },
+    {
+     "pista": "reactor",
+     "orden": [
+      [
+       "cohete",
+       "objetivo",
+       0.407504
+      ],
+      [
+       "robot",
+       "objetivo",
+       0.201178
+      ],
+      [
+       "órbita",
+       "objetivo",
+       0.173164
+      ],
+      [
+       "astronauta",
+       "objetivo",
+       0.149203
+      ],
+      [
+       "gravedad",
+       "objetivo",
+       0.134533
+      ],
+      [
+       "telescopio",
+       "objetivo",
+       0.13308
+      ],
+      [
+       "planeta",
+       "objetivo",
+       0.098799
+      ],
+      [
+       "alien",
+       "objetivo",
+       0.078798
+      ],
+      [
+       "lago",
+       "evitar",
+       0.05809
+      ],
+      [
+       "estrella",
+       "objetivo",
+       0.020435
+      ],
+      [
+       "agujero",
+       "crítica",
+       0.018102
+      ],
+      [
+       "campana",
+       "evitar",
+       0.015828
+      ],
+      [
+       "tigre",
+       "evitar",
+       -0.012986
+      ],
+      [
+       "orquesta",
+       "evitar",
+       -0.016516
+      ],
+      [
+       "granja",
+       "evitar",
+       -0.02173
+      ],
+      [
+       "cuaderno",
+       "evitar",
+       -0.02467
+      ],
+      [
+       "playa",
+       "evitar",
+       -0.028457
+      ],
+      [
+       "pan",
+       "evitar",
+       -0.032957
+      ],
+      [
+       "bicicleta",
+       "evitar",
+       -0.037692
+      ],
+      [
+       "sandía",
+       "evitar",
+       -0.040904
+      ],
+      [
+       "rey",
+       "evitar",
+       -0.041224
+      ],
+      [
+       "sombrero",
+       "evitar",
+       -0.041469
+      ],
+      [
+       "pato",
+       "evitar",
+       -0.049361
+      ],
+      [
+       "caballo",
+       "evitar",
+       -0.059251
+      ],
+      [
+       "tijera",
+       "evitar",
+       -0.111885
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "partida_05",
+   "objetivo": [
+    "escuela",
+    "profesor",
+    "libro",
+    "pizarra",
+    "examen",
+    "mochila",
+    "recreo",
+    "lápiz",
+    "nota"
+   ],
+   "evitar": [
+    "volcán",
+    "tiburón",
+    "corona",
+    "cueva",
+    "dragón",
+    "farola",
+    "moneda",
+    "gato",
+    "tormenta",
+    "bosque",
+    "zanahoria",
+    "balcón",
+    "violín",
+    "mina",
+    "desierto"
+   ],
+   "criticas": [
+    "fantasma"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "colegio",
+       "objetivos_cubiertos": [
+        "escuela",
+        "profesor",
+        "recreo"
+       ],
+       "cercania": 0.454388,
+       "riesgo": 0.093608,
+       "puntuacion": 9.741056,
+       "palabra_peligrosa": "bosque",
+       "similitud_peligrosa": 0.093608,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "liceo",
+       "clase",
+       "colegial"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "bosque",
+      "similitud_del_error": 0.093608
+     },
+     {
+      "pista": {
+       "palabra": "libreta",
+       "objetivos_cubiertos": [
+        "libro",
+        "lápiz",
+        "mochila"
+       ],
+       "cercania": 0.37883,
+       "riesgo": 0.131089,
+       "puntuacion": 6.689006,
+       "palabra_peligrosa": "fantasma",
+       "similitud_peligrosa": 0.043696,
+       "peligrosa_es_critica": true
+      },
+      "alternativas": [
+       "bloc",
+       "cuaderno",
+       "bolígrafo"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "moneda",
+      "similitud_del_error": 0.060478
+     },
+     {
+      "pista": {
+       "palabra": "repaso",
+       "objetivos_cubiertos": [
+        "examen",
+        "nota",
+        "pizarra"
+       ],
+       "cercania": 0.181233,
+       "riesgo": 0.030567,
+       "puntuacion": 4.067961,
+       "palabra_peligrosa": "tormenta",
+       "similitud_peligrosa": 0.030567,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "instructivo",
+       "acta",
+       "cartilla"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "tormenta",
+      "similitud_del_error": 0.030567
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "bloc",
+     "objetivos_cubiertos": [
+      "lápiz",
+      "pizarra",
+      "nota",
+      "libro"
+     ],
+     "cercania": 0.285586,
+     "riesgo": 0.06166,
+     "puntuacion": 14.331239,
+     "palabra_peligrosa": "violín",
+     "similitud_peligrosa": 0.06166,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "colegio",
+     "objetivos_cubiertos": [
+      "escuela",
+      "profesor",
+      "recreo",
+      "mochila"
+     ],
+     "cercania": 0.317526,
+     "riesgo": 0.093608,
+     "puntuacion": 14.330758,
+     "palabra_peligrosa": "bosque",
+     "similitud_peligrosa": 0.093608,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "escrito",
+     "objetivos_cubiertos": [
+      "libro",
+      "nota",
+      "lápiz",
+      "pizarra"
+     ],
+     "cercania": 0.257978,
+     "riesgo": 0.044853,
+     "puntuacion": 13.640009,
+     "palabra_peligrosa": "farola",
+     "similitud_peligrosa": 0.044853,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "libreta",
+     "objetivos_cubiertos": [
+      "libro",
+      "lápiz",
+      "mochila",
+      "pizarra"
+     ],
+     "cercania": 0.340347,
+     "riesgo": 0.131089,
+     "puntuacion": 13.392522,
+     "palabra_peligrosa": "fantasma",
+     "similitud_peligrosa": 0.043696,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "cuaderno",
+     "objetivos_cubiertos": [
+      "lápiz",
+      "libro",
+      "pizarra",
+      "mochila"
+     ],
+     "cercania": 0.380666,
+     "riesgo": 0.188545,
+     "puntuacion": 12.295782,
+     "palabra_peligrosa": "fantasma",
+     "similitud_peligrosa": 0.062848,
+     "peligrosa_es_critica": true
+    },
+    {
+     "palabra": "memorándum",
+     "objetivos_cubiertos": [
+      "nota",
+      "lápiz",
+      "libro",
+      "pizarra"
+     ],
+     "cercania": 0.206832,
+     "riesgo": 0.031771,
+     "puntuacion": 11.203884,
+     "palabra_peligrosa": "volcán",
+     "similitud_peligrosa": 0.031771,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "escriba",
+     "objetivos_cubiertos": [
+      "lápiz",
+      "nota",
+      "libro",
+      "pizarra"
+     ],
+     "cercania": 0.212867,
+     "riesgo": 0.042616,
+     "puntuacion": 10.896077,
+     "palabra_peligrosa": "violín",
+     "similitud_peligrosa": 0.042616,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "bolígrafo",
+     "objetivos_cubiertos": [
+      "lápiz",
+      "pizarra",
+      "mochila",
+      "libro"
+     ],
+     "cercania": 0.262247,
+     "riesgo": 0.095754,
+     "puntuacion": 10.655569,
+     "palabra_peligrosa": "moneda",
+     "similitud_peligrosa": 0.095754,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "alumnado",
+     "objetivos_cubiertos": [
+      "profesor",
+      "escuela",
+      "recreo",
+      "pizarra"
+     ],
+     "cercania": 0.235846,
+     "riesgo": 0.071118,
+     "puntuacion": 10.542616,
+     "palabra_peligrosa": "violín",
+     "similitud_peligrosa": 0.071118,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "aula",
+     "objetivos_cubiertos": [
+      "escuela",
+      "recreo",
+      "profesor",
+      "pizarra"
+     ],
+     "cercania": 0.347126,
+     "riesgo": 0.189961,
+     "puntuacion": 10.058532,
+     "palabra_peligrosa": "balcón",
+     "similitud_peligrosa": 0.189961,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "colegio",
+     "orden": [
+      [
+       "escuela",
+       "objetivo",
+       0.816077
+      ],
+      [
+       "profesor",
+       "objetivo",
+       0.412501
+      ],
+      [
+       "recreo",
+       "objetivo",
+       0.405723
+      ],
+      [
+       "mochila",
+       "objetivo",
+       0.236644
+      ],
+      [
+       "examen",
+       "objetivo",
+       0.175073
+      ],
+      [
+       "pizarra",
+       "objetivo",
+       0.172915
+      ],
+      [
+       "lápiz",
+       "objetivo",
+       0.096038
+      ],
+      [
+       "bosque",
+       "evitar",
+       0.093608
+      ],
+      [
+       "violín",
+       "evitar",
+       0.09241
+      ],
+      [
+       "libro",
+       "objetivo",
+       0.056994
+      ],
+      [
+       "mina",
+       "evitar",
+       0.033619
+      ],
+      [
+       "volcán",
+       "evitar",
+       0.030512
+      ],
+      [
+       "farola",
+       "evitar",
+       0.021432
+      ],
+      [
+       "nota",
+       "objetivo",
+       0.018293
+      ],
+      [
+       "cueva",
+       "evitar",
+       0.003896
+      ],
+      [
+       "gato",
+       "evitar",
+       -0.012866
+      ],
+      [
+       "fantasma",
+       "crítica",
+       -0.014321
+      ],
+      [
+       "balcón",
+       "evitar",
+       -0.022156
+      ],
+      [
+       "tormenta",
+       "evitar",
+       -0.030725
+      ],
+      [
+       "desierto",
+       "evitar",
+       -0.031554
+      ],
+      [
+       "dragón",
+       "evitar",
+       -0.048416
+      ],
+      [
+       "zanahoria",
+       "evitar",
+       -0.049349
+      ],
+      [
+       "moneda",
+       "evitar",
+       -0.056595
+      ],
+      [
+       "tiburón",
+       "evitar",
+       -0.058512
+      ],
+      [
+       "corona",
+       "evitar",
+       -0.082353
+      ]
+     ]
+    },
+    {
+     "pista": "libreta",
+     "orden": [
+      [
+       "libro",
+       "objetivo",
+       0.43161
+      ],
+      [
+       "lápiz",
+       "objetivo",
+       0.416922
+      ],
+      [
+       "mochila",
+       "objetivo",
+       0.365002
+      ],
+      [
+       "pizarra",
+       "objetivo",
+       0.317509
+      ],
+      [
+       "nota",
+       "objetivo",
+       0.268532
+      ],
+      [
+       "examen",
+       "objetivo",
+       0.139749
+      ],
+      [
+       "escuela",
+       "objetivo",
+       0.117632
+      ],
+      [
+       "profesor",
+       "objetivo",
+       0.086758
+      ],
+      [
+       "moneda",
+       "evitar",
+       0.060478
+      ],
+      [
+       "violín",
+       "evitar",
+       0.058258
+      ],
+      [
+       "fantasma",
+       "crítica",
+       0.043696
+      ],
+      [
+       "recreo",
+       "objetivo",
+       0.023633
+      ],
+      [
+       "gato",
+       "evitar",
+       -0.000298
+      ],
+      [
+       "mina",
+       "evitar",
+       -0.001728
+      ],
+      [
+       "farola",
+       "evitar",
+       -0.002694
+      ],
+      [
+       "tiburón",
+       "evitar",
+       -0.011974
+      ],
+      [
+       "zanahoria",
+       "evitar",
+       -0.031252
+      ],
+      [
+       "tormenta",
+       "evitar",
+       -0.033661
+      ],
+      [
+       "dragón",
+       "evitar",
+       -0.038896
+      ],
+      [
+       "bosque",
+       "evitar",
+       -0.046692
+      ],
+      [
+       "balcón",
+       "evitar",
+       -0.05625
+      ],
+      [
+       "desierto",
+       "evitar",
+       -0.060384
+      ],
+      [
+       "corona",
+       "evitar",
+       -0.062523
+      ],
+      [
+       "volcán",
+       "evitar",
+       -0.078379
+      ],
+      [
+       "cueva",
+       "evitar",
+       -0.098092
+      ]
+     ]
+    },
+    {
+     "pista": "repaso",
+     "orden": [
+      [
+       "examen",
+       "objetivo",
+       0.391786
+      ],
+      [
+       "libro",
+       "objetivo",
+       0.196751
+      ],
+      [
+       "nota",
+       "objetivo",
+       0.173867
+      ],
+      [
+       "pizarra",
+       "objetivo",
+       0.150313
+      ],
+      [
+       "recreo",
+       "objetivo",
+       0.121949
+      ],
+      [
+       "lápiz",
+       "objetivo",
+       0.106474
+      ],
+      [
+       "mochila",
+       "objetivo",
+       0.077467
+      ],
+      [
+       "profesor",
+       "objetivo",
+       0.056335
+      ],
+      [
+       "tormenta",
+       "evitar",
+       0.030567
+      ],
+      [
+       "dragón",
+       "evitar",
+       0.025852
+      ],
+      [
+       "violín",
+       "evitar",
+       0.024454
+      ],
+      [
+       "tiburón",
+       "evitar",
+       0.013787
+      ],
+      [
+       "gato",
+       "evitar",
+       0.00843
+      ],
+      [
+       "balcón",
+       "evitar",
+       -0.000256
+      ],
+      [
+       "escuela",
+       "objetivo",
+       -0.003843
+      ],
+      [
+       "farola",
+       "evitar",
+       -0.006136
+      ],
+      [
+       "fantasma",
+       "crítica",
+       -0.008201
+      ],
+      [
+       "bosque",
+       "evitar",
+       -0.035428
+      ],
+      [
+       "volcán",
+       "evitar",
+       -0.038523
+      ],
+      [
+       "zanahoria",
+       "evitar",
+       -0.038586
+      ],
+      [
+       "corona",
+       "evitar",
+       -0.040215
+      ],
+      [
+       "cueva",
+       "evitar",
+       -0.057714
+      ],
+      [
+       "mina",
+       "evitar",
+       -0.060754
+      ],
+      [
+       "desierto",
+       "evitar",
+       -0.061334
+      ],
+      [
+       "moneda",
+       "evitar",
+       -0.092192
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "ejemplo_codigo_secreto",
+   "objetivo": [
+    "corona",
+    "tigre",
+    "puente",
+    "luna",
+    "castillo",
+    "pirata",
+    "volcán",
+    "playa",
+    "reloj"
+   ],
+   "evitar": [
+    "bosque",
+    "nube",
+    "espejo",
+    "doctor",
+    "hielo",
+    "llave",
+    "robot",
+    "satélite",
+    "piano",
+    "martillo",
+    "tren",
+    "banco",
+    "jardín",
+    "queso",
+    "ancla"
+   ],
+   "criticas": [
+    "dragón"
+   ],
+   "plan": {
+    "turnos": [
+     {
+      "pista": {
+       "palabra": "isla",
+       "objetivos_cubiertos": [
+        "playa",
+        "volcán",
+        "pirata"
+       ],
+       "cercania": 0.235083,
+       "riesgo": 0.120518,
+       "puntuacion": 3.093255,
+       "palabra_peligrosa": "bosque",
+       "similitud_peligrosa": 0.120518,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "bosque",
+      "similitud_del_error": 0.120518
+     },
+     {
+      "pista": {
+       "palabra": "circunferencia",
+       "objetivos_cubiertos": [
+        "corona",
+        "luna",
+        "reloj"
+       ],
+       "cercania": 0.13561,
+       "riesgo": 0.052129,
+       "puntuacion": 2.253975,
+       "palabra_peligrosa": "jardín",
+       "similitud_peligrosa": 0.052129,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [
+       "redondo"
+      ],
+      "aciertos_simulados": 3,
+      "primer_error": "jardín",
+      "similitud_del_error": 0.052129
+     },
+     {
+      "pista": {
+       "palabra": "presa",
+       "objetivos_cubiertos": [
+        "puente",
+        "castillo",
+        "tigre"
+       ],
+       "cercania": 0.143919,
+       "riesgo": 0.073946,
+       "puntuacion": 1.889252,
+       "palabra_peligrosa": "bosque",
+       "similitud_peligrosa": 0.073946,
+       "peligrosa_es_critica": false
+      },
+      "alternativas": [],
+      "aciertos_simulados": 3,
+      "primer_error": "bosque",
+      "similitud_del_error": 0.073946
+     }
+    ],
+    "sin_cubrir": []
+   },
+   "busqueda": [
+    {
+     "palabra": "fiesta",
+     "objetivos_cubiertos": [
+      "playa",
+      "pirata",
+      "puente",
+      "luna"
+     ],
+     "cercania": 0.112887,
+     "riesgo": 0.044053,
+     "puntuacion": 4.405397,
+     "palabra_peligrosa": "jardín",
+     "similitud_peligrosa": 0.044053,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "isla",
+     "objetivos_cubiertos": [
+      "playa",
+      "volcán",
+      "pirata"
+     ],
+     "cercania": 0.235083,
+     "riesgo": 0.120518,
+     "puntuacion": 3.093255,
+     "palabra_peligrosa": "bosque",
+     "similitud_peligrosa": 0.120518,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "semana",
+     "objetivos_cubiertos": [
+      "puente",
+      "luna",
+      "playa"
+     ],
+     "cercania": 0.106621,
+     "riesgo": 0.010191,
+     "puntuacion": 2.603603,
+     "palabra_peligrosa": "queso",
+     "similitud_peligrosa": 0.010191,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "carnaval",
+     "objetivos_cubiertos": [
+      "puente",
+      "pirata",
+      "playa"
+     ],
+     "cercania": 0.133454,
+     "riesgo": 0.046905,
+     "puntuacion": 2.336827,
+     "palabra_peligrosa": "tren",
+     "similitud_peligrosa": 0.046905,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "campanario",
+     "objetivos_cubiertos": [
+      "reloj",
+      "castillo",
+      "puente"
+     ],
+     "cercania": 0.216989,
+     "riesgo": 0.131199,
+     "puntuacion": 2.316321,
+     "palabra_peligrosa": "martillo",
+     "similitud_peligrosa": 0.131199,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "circunferencia",
+     "objetivos_cubiertos": [
+      "corona",
+      "luna",
+      "reloj"
+     ],
+     "cercania": 0.13561,
+     "riesgo": 0.052129,
+     "puntuacion": 2.253975,
+     "palabra_peligrosa": "jardín",
+     "similitud_peligrosa": 0.052129,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "redondo",
+     "objetivos_cubiertos": [
+      "corona",
+      "reloj",
+      "luna"
+     ],
+     "cercania": 0.116604,
+     "riesgo": 0.040416,
+     "puntuacion": 2.05707,
+     "palabra_peligrosa": "nube",
+     "similitud_peligrosa": 0.040416,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "día",
+     "objetivos_cubiertos": [
+      "reloj",
+      "puente",
+      "luna"
+     ],
+     "cercania": 0.159665,
+     "riesgo": 0.087414,
+     "puntuacion": 1.950782,
+     "palabra_peligrosa": "nube",
+     "similitud_peligrosa": 0.087414,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "presa",
+     "objetivos_cubiertos": [
+      "puente",
+      "castillo",
+      "tigre"
+     ],
+     "cercania": 0.143919,
+     "riesgo": 0.073946,
+     "puntuacion": 1.889252,
+     "palabra_peligrosa": "bosque",
+     "similitud_peligrosa": 0.073946,
+     "peligrosa_es_critica": false
+    },
+    {
+     "palabra": "derrumbe",
+     "objetivos_cubiertos": [
+      "puente",
+      "castillo",
+      "volcán"
+     ],
+     "cercania": 0.182133,
+     "riesgo": 0.118345,
+     "puntuacion": 1.722282,
+     "palabra_peligrosa": "martillo",
+     "similitud_peligrosa": 0.118345,
+     "peligrosa_es_critica": false
+    }
+   ],
+   "verificaciones": [
+    {
+     "pista": "isla",
+     "orden": [
+      [
+       "playa",
+       "objetivo",
+       0.414718
+      ],
+      [
+       "volcán",
+       "objetivo",
+       0.28028
+      ],
+      [
+       "pirata",
+       "objetivo",
+       0.20087
+      ],
+      [
+       "castillo",
+       "objetivo",
+       0.167387
+      ],
+      [
+       "bosque",
+       "evitar",
+       0.120518
+      ],
+      [
+       "luna",
+       "objetivo",
+       0.118375
+      ],
+      [
+       "corona",
+       "objetivo",
+       0.094141
+      ],
+      [
+       "ancla",
+       "evitar",
+       0.083517
+      ],
+      [
+       "hielo",
+       "evitar",
+       0.066224
+      ],
+      [
+       "puente",
+       "objetivo",
+       0.065395
+      ],
+      [
+       "dragón",
+       "crítica",
+       0.036875
+      ],
+      [
+       "nube",
+       "evitar",
+       0.036007
+      ],
+      [
+       "satélite",
+       "evitar",
+       0.028387
+      ],
+      [
+       "jardín",
+       "evitar",
+       0.02545
+      ],
+      [
+       "banco",
+       "evitar",
+       0.022116
+      ],
+      [
+       "llave",
+       "evitar",
+       0.004698
+      ],
+      [
+       "doctor",
+       "evitar",
+       0.00415
+      ],
+      [
+       "tigre",
+       "objetivo",
+       0.001194
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.023931
+      ],
+      [
+       "tren",
+       "evitar",
+       -0.0465
+      ],
+      [
+       "espejo",
+       "evitar",
+       -0.051513
+      ],
+      [
+       "reloj",
+       "objetivo",
+       -0.058775
+      ],
+      [
+       "robot",
+       "evitar",
+       -0.073609
+      ],
+      [
+       "martillo",
+       "evitar",
+       -0.079244
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.088096
+      ]
+     ]
+    },
+    {
+     "pista": "circunferencia",
+     "orden": [
+      [
+       "corona",
+       "objetivo",
+       0.162586
+      ],
+      [
+       "luna",
+       "objetivo",
+       0.133207
+      ],
+      [
+       "reloj",
+       "objetivo",
+       0.131871
+      ],
+      [
+       "jardín",
+       "evitar",
+       0.052129
+      ],
+      [
+       "espejo",
+       "evitar",
+       0.041119
+      ],
+      [
+       "satélite",
+       "evitar",
+       0.039475
+      ],
+      [
+       "castillo",
+       "objetivo",
+       0.029324
+      ],
+      [
+       "bosque",
+       "evitar",
+       0.028294
+      ],
+      [
+       "llave",
+       "evitar",
+       0.013687
+      ],
+      [
+       "ancla",
+       "evitar",
+       0.009381
+      ],
+      [
+       "volcán",
+       "objetivo",
+       0.007943
+      ],
+      [
+       "hielo",
+       "evitar",
+       0.006738
+      ],
+      [
+       "doctor",
+       "evitar",
+       0.003767
+      ],
+      [
+       "dragón",
+       "crítica",
+       -0.005092
+      ],
+      [
+       "nube",
+       "evitar",
+       -0.011002
+      ],
+      [
+       "playa",
+       "objetivo",
+       -0.014533
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.018644
+      ],
+      [
+       "martillo",
+       "evitar",
+       -0.021645
+      ],
+      [
+       "pirata",
+       "objetivo",
+       -0.047312
+      ],
+      [
+       "robot",
+       "evitar",
+       -0.048015
+      ],
+      [
+       "tren",
+       "evitar",
+       -0.059913
+      ],
+      [
+       "tigre",
+       "objetivo",
+       -0.062392
+      ],
+      [
+       "banco",
+       "evitar",
+       -0.093952
+      ],
+      [
+       "puente",
+       "objetivo",
+       -0.100608
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.103381
+      ]
+     ]
+    },
+    {
+     "pista": "presa",
+     "orden": [
+      [
+       "puente",
+       "objetivo",
+       0.210839
+      ],
+      [
+       "castillo",
+       "objetivo",
+       0.145051
+      ],
+      [
+       "tigre",
+       "objetivo",
+       0.133563
+      ],
+      [
+       "bosque",
+       "evitar",
+       0.073946
+      ],
+      [
+       "pirata",
+       "objetivo",
+       0.073033
+      ],
+      [
+       "ancla",
+       "evitar",
+       0.066588
+      ],
+      [
+       "llave",
+       "evitar",
+       0.066363
+      ],
+      [
+       "martillo",
+       "evitar",
+       0.02439
+      ],
+      [
+       "tren",
+       "evitar",
+       0.021634
+      ],
+      [
+       "banco",
+       "evitar",
+       0.010939
+      ],
+      [
+       "robot",
+       "evitar",
+       0.001234
+      ],
+      [
+       "dragón",
+       "crítica",
+       -0.011979
+      ],
+      [
+       "playa",
+       "objetivo",
+       -0.015099
+      ],
+      [
+       "corona",
+       "objetivo",
+       -0.017513
+      ],
+      [
+       "volcán",
+       "objetivo",
+       -0.017765
+      ],
+      [
+       "satélite",
+       "evitar",
+       -0.01933
+      ],
+      [
+       "hielo",
+       "evitar",
+       -0.021247
+      ],
+      [
+       "luna",
+       "objetivo",
+       -0.033965
+      ],
+      [
+       "jardín",
+       "evitar",
+       -0.038537
+      ],
+      [
+       "queso",
+       "evitar",
+       -0.05106
+      ],
+      [
+       "doctor",
+       "evitar",
+       -0.052768
+      ],
+      [
+       "espejo",
+       "evitar",
+       -0.053152
+      ],
+      [
+       "piano",
+       "evitar",
+       -0.070718
+      ],
+      [
+       "reloj",
+       "objetivo",
+       -0.073365
+      ],
+      [
+       "nube",
+       "evitar",
+       -0.07725
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
