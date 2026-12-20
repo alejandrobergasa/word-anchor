@@ -6,7 +6,6 @@
   "outputDirectory": "web",
   "functions": {
     "api/leer_tablero.py": {
-      "memory": 2048,
       "maxDuration": 60,
       "excludeFiles": "{web/**,tests/**,ejemplos/**,*.md,.git/**}"
     }
@@ -14,7 +13,12 @@
   "headers": [
     {
       "source": "/datos/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "private, max-age=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, max-age=86400"
+        }
+      ]
     }
   ]
 }
