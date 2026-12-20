@@ -1,0 +1,3 @@
+# Palabras que exportar_web.py incluye siempre en el archivo de vectores de la web,
+# aunque no estén entre las 30.000 más frecuentes. Una por línea; las líneas con # se ignoran.
+# Las palabras de ejemplos/*.json se incluyen automáticamente.
