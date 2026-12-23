@@ -7,7 +7,7 @@ asociaciones culturales como oso -> miel. Aquí se añaden dos fuentes que sí:
      fuerza = raíz cuadrada de la proporción de respuestas, en cualquier dirección
      (si "oso" evoca "miel" o si "miel" evoca "oso"). Es opcional y hay que
      descargar el archivo a mano (ver README).
-  2. Un modelo de lenguaje (DeepSeek) al que se pregunta qué palabras asocia con
+  2. Un modelo de lenguaje (Claude) al que se pregunta qué palabras asocia con
      cada palabra de entrada: fuerza = 1 / (1 + (posición - 1) / 5), de modo que
      la 1.ª vale 1, la 6.ª 0,5 y la 21.ª 0,2.
   3. Puentes del mismo modelo de lenguaje: para cada pareja de objetivos se le pide

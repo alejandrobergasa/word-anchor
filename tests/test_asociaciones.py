@@ -3,6 +3,8 @@
 import json
 import tempfile
 import unittest
+from types import SimpleNamespace
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -94,6 +96,38 @@ class PruebasDeAsociacionesLlm(unittest.TestCase):
         self.assertEqual(puentes, ["amor"])
         with self.assertRaises(ErrorDeLlm):
             AsociacionesLlm._interpretar_respuesta("no es json", "asociaciones")
+
+    def consultar_puentes(self, *respuestas):
+        """Pide los puentes de luna+oso a un cliente falso; devuelve el resultado y las peticiones enviadas."""
+        pendientes, peticiones = list(respuestas), []
+
+        def crear(**peticion):
+            peticiones.append(peticion)
+            motivo, texto = pendientes.pop(0)
+            bloques = [SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=texto)]
+            return SimpleNamespace(stop_reason=motivo, content=bloques)
+
+        falso = SimpleNamespace(messages=SimpleNamespace(create=crear))
+        with tempfile.TemporaryDirectory() as carpeta, mock.patch("llm.anthropic.Anthropic", return_value=falso):
+            try:
+                return AsociacionesLlm(Path(carpeta), clave_api="x").puentes_de([("luna", "oso")]), peticiones
+            except ErrorDeLlm as error:
+                return error, peticiones
+
+    def test_pide_json_con_esquema_y_repite_si_la_respuesta_queda_incompleta(self):
+        resultado, peticiones = self.consultar_puentes(
+            ("schema_enforcement_failed", '{"puentes": ["am'), ("end_turn", '{"puentes": ["miel"]}'))
+
+        self.assertEqual(resultado, {("luna", "oso"): ["miel"]})
+        self.assertEqual(len(peticiones), 2)
+        self.assertEqual(peticiones[0]["model"], "claude-opus-5-6")
+        self.assertEqual(peticiones[0]["output_config"]["format"]["schema"]["required"],
+                         ["evocaciones_primera", "evocaciones_segunda", "puentes"])
+
+    def test_un_rechazo_no_se_repite(self):
+        resultado, peticiones = self.consultar_puentes(("refusal", ""))
+        self.assertIsInstance(resultado, ErrorDeLlm)
+        self.assertEqual(len(peticiones), 1)
 
 
 class AsociacionesFalsas:

@@ -52,7 +52,7 @@ Las tildes y mayúsculas no importan: `LAPIZ` se entiende como `lápiz`.
 | `--factor-critico` | 3 | Multiplicador del riesgo de las palabras críticas |
 | `--suelo-de-ruido` | 0.10 | Similitud mínima con cada objetivo cubierto, solo para descartar coincidencias de azar |
 | `--peso-cobertura` | 3 | Exponente que premia cubrir más objetivos (1 = lineal; más alto = más cobertura) |
-| `--llm`, `--llm-modelo`, `--llm-asociaciones`, `--llm-puentes` | – / deepseek-flash / 40 / 50 | Asociaciones y puentes de un modelo de lenguaje (ver abajo) |
+| `--llm`, `--llm-modelo`, `--llm-asociaciones`, `--llm-puentes` | – / claude-opus-5-6 / 40 / 50 | Asociaciones y puentes de un modelo de lenguaje (ver abajo) |
 | `--swow`, `--peso-humanas`, `--peso-llm`, `--peso-puentes` | – / 1.0 / 0.5 / 0.5 | Asociaciones humanas SWOW y pesos de cada fuente (`--peso-puentes 0` desactiva los puentes) |
 | `--top` | 10 | Número de resultados |
 | `--peso-media` | 0.35 | Cuánto cuenta la similitud media con los objetivos cubiertos, además de la del menos cercano (0 = solo el menos cercano) |
@@ -104,7 +104,7 @@ Los vectores de fastText captan bien la cercanía "de diccionario" (luna–estre
 similitud de cada candidata con cada palabra de entrada (en objetivos, evitar y críticas, así que
 también avisan de riesgos). Sin ninguna de las dos, la herramienta funciona como antes.
 
-**1. Modelo de lenguaje (`--llm`).** Pregunta a DeepSeek (`deepseek-flash`) dos cosas, que se guardan
+**1. Modelo de lenguaje (`--llm`).** Pregunta a Claude (`claude-opus-5-6`) dos cosas, que se guardan
 en `~/.cache/puente/llm/` (repetir una consulta no vuelve a llamar a la API):
 
 - **Asociaciones** de cada palabra de entrada: las palabras que la gente asocia con ella, de la más
@@ -116,19 +116,21 @@ en `~/.cache/puente/llm/` (repetir una consulta no vuelve a llamar a la API):
   es la forma de que una palabra "cubra" varios objetivos por una conexión indirecta.
 
 ```powershell
-$env:DEEPSEEK_API_KEY = "tu-clave"
+$env:ANTHROPIC_API_KEY = "tu-clave"
 python puente.py --objetivo luna recoger oso --evitar banco tren --critica piscina --llm
 ```
 
-- La clave se lee **solo** de la variable de entorno `DEEPSEEK_API_KEY`; nunca se guarda en archivos.
-- **Privacidad:** con `--llm` las palabras de entrada se envían a la API de DeepSeek. Por eso es opt-in.
+- La clave se lee **solo** de la variable de entorno `ANTHROPIC_API_KEY`; nunca se guarda en archivos.
+  Se crea en <https://platform.claude.com>.
+- **Privacidad:** con `--llm` las palabras de entrada se envían a la API de Claude (Anthropic). Por eso es
+  opt-in. Claude Opus 5.6 exige que Anthropic retenga los datos 30 días.
 - Bono = peso × fuerza, donde la fuerza es `1 / (1 + posición / 5)`: 1.ª palabra = 1, 6.ª = 0,5,
   21.ª = 0,2. Pesos: `--peso-llm` (0,5) para asociaciones y `--peso-puentes` (0,5) para puentes.
   `--llm-asociaciones` (40) y `--llm-puentes` (50) controlan cuántas palabras se piden. Con N objetivos
   se hacen N·(N−1)/2 consultas de puentes (10 con 5 objetivos).
 - **Límite:** el modelo no siempre propone la conexión que tú tienes en mente. Por ejemplo, para
-  `luna` + `oso` no sugiere `amor` (por "luna de miel" y "oso amoroso"); solo llega a `romance`,
-  `ternura` y `abrazo`. Lo que no esté en su lista, solo cuenta si ya lo ven los vectores.
+  `luna` + `oso`, `deepseek-flash` (el modelo que se usaba antes) no sugería `amor` (por
+  "luna de miel" y "oso amoroso"); solo llegaba a `romance`, `ternura` y `abrazo`. Lo que no esté en su lista, solo cuenta si ya lo ven los vectores.
 
 **2. Normas de asociación libre humanas (`--swow`).** Usa el corpus SWOW-RP (*Small World of Words*,
 español rioplatense: ~13.000 palabras, 210 respuestas cada una). Es una descarga manual porque exige
@@ -147,7 +149,8 @@ Los pesos son una primera calibración razonable (con la corrección de fondo, 0
 media y 0,5 una fuerte), no un valor óptimo: ajústalos con `--peso-llm`, `--peso-puentes` y
 `--peso-humanas`.
 
-Con `--llm`, `miel` pasa a cubrir `luna`, `oso` y hasta `recoger`:
+Con `--llm`, `miel` pasa a cubrir `luna`, `oso` y hasta `recoger` (salida obtenida con `deepseek-flash`, el
+modelo anterior; con Claude las listas y las puntuaciones cambiarán):
 
 ```
 > python puente.py --objetivo luna recoger oso --evitar banco tren --critica piscina --llm
@@ -164,8 +167,8 @@ Asociaciones adicionales: modelo de lenguaje (deepseek-flash) con puentes entre 
 ...
 ```
 
-(Sin `--llm`, `miel` no entraba en el top 10.) La salida del modelo no es perfectamente determinista
-(incluso con temperatura 0); el caché fija las respuestas una vez obtenidas.
+(Sin `--llm`, `miel` no entraba en el top 10.) La salida del modelo no es determinista;
+el caché fija las respuestas una vez obtenidas.
 
 ### Modo verificación
 
@@ -432,7 +435,7 @@ python -m unittest discover -s tests -t .
 | `verificacion.py` | Modo verificación |
 | `planificador.py` | Modo plan de juego (reparto de objetivos en pistas) |
 | `asociaciones.py` | Bono de asociación (SWOW + modelo de lenguaje) |
-| `llm.py` | Cliente de DeepSeek con caché en disco |
+| `llm.py` | Cliente de Claude con caché en disco |
 | `texto.py` | Normalización de tildes y parentesco entre palabras |
 | `exportar_web.py` | Genera el archivo de vectores de la web y la referencia de los ejemplos |
 | `espacio_web.py` | Lee el archivo de vectores de la web desde Python (para los tests) |
