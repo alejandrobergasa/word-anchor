@@ -1,4 +1,4 @@
-"""Asociaciones de palabras generadas por un modelo de lenguaje (DeepSeek).
+"""Asociaciones de palabras generadas por un modelo de lenguaje (Claude).
 
 Los vectores de fastText solo conocen qué palabras aparecen juntas en textos, y
 se les escapa el conocimiento cultural ("oso" -> "miel" por Winnie the Pooh,
@@ -11,23 +11,21 @@ objetivos ("puentes": palabras que conectan las dos, aunque sea por motivos dist
 como "amor" entre "luna" y "oso" por "luna de miel" y "oso amoroso"). Las respuestas se
 guardan en disco, así que repetir una consulta no vuelve a gastar llamadas a la API.
 
-La clave de la API se lee de la variable de entorno DEEPSEEK_API_KEY; nunca se
+La clave de la API se lee de la variable de entorno ANTHROPIC_API_KEY; nunca se
 guarda en archivos.
 """
 
 import json
 import os
-import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-URL_API = "https://api.deepseek.com/chat/completions"
-MODELO_POR_DEFECTO = "deepseek-flash"
-VARIABLE_CLAVE_API = "DEEPSEEK_API_KEY"
+import anthropic
+
+MODELO_POR_DEFECTO = "claude-opus-5-6"
+VARIABLE_CLAVE_API = "ANTHROPIC_API_KEY"
 ASOCIACIONES_POR_DEFECTO = 40
 PUENTES_POR_DEFECTO = 50
 
@@ -36,9 +34,12 @@ VERSION_PREGUNTA_ASOCIACIONES = 1
 VERSION_PREGUNTA_PUENTES = 3
 
 INTENTOS_POR_CONSULTA = 3
-SEGUNDOS_DE_ESPERA_ENTRE_INTENTOS = 3
-SEGUNDOS_LIMITE_POR_LLAMADA = 90
+SEGUNDOS_LIMITE_POR_LLAMADA = 180
 LLAMADAS_SIMULTANEAS = 6
+# En Claude Opus 5.6 el razonamiento no se puede desactivar: con esfuerzo bajo es más rápido y barato.
+ESFUERZO = "low"
+# El razonamiento también cuenta para este límite, así que se deja margen de sobra.
+MAXIMO_DE_TOKENS = 16000
 
 PREGUNTA_ASOCIACIONES = """Eres un participante en un experimento de asociación libre de palabras en español.
 
@@ -84,15 +85,33 @@ Responde solo con un JSON de esta forma:
 CLAVE_RESPUESTA_ASOCIACIONES = "asociaciones"
 CLAVE_RESPUESTA_PUENTES = "puentes"
 
+# Todas las claves del JSON de cada pregunta, en el orden en que se piden.
+CLAVES_JSON_ASOCIACIONES = (CLAVE_RESPUESTA_ASOCIACIONES,)
+CLAVES_JSON_PUENTES = ("evocaciones_primera", "evocaciones_segunda", CLAVE_RESPUESTA_PUENTES)
+
 
 @dataclass
 class Pregunta:
     texto: str
     clave_de_respuesta: str
+    claves_json: tuple[str, ...]
+
+    def esquema(self) -> dict:
+        """Esquema JSON de la respuesta: una lista de palabras por cada clave."""
+        return {
+            "type": "object",
+            "properties": {clave: {"type": "array", "items": {"type": "string"}} for clave in self.claves_json},
+            "required": list(self.claves_json),
+            "additionalProperties": False,
+        }
 
 
 class ErrorDeLlm(Exception):
     """No se pudo obtener la respuesta del modelo de lenguaje."""
+
+
+class RespuestaNoValida(ErrorDeLlm):
+    """El modelo respondió, pero la respuesta no se puede usar; repetir la pregunta puede funcionar."""
 
 
 def clave_api_desde_entorno() -> str | None:
@@ -116,7 +135,7 @@ class AsociacionesLlm:
         preguntas = {
             self._nombre_asociaciones(palabra): Pregunta(
                 PREGUNTA_ASOCIACIONES.format(palabra=palabra, cantidad=self.cantidad),
-                CLAVE_RESPUESTA_ASOCIACIONES)
+                CLAVE_RESPUESTA_ASOCIACIONES, CLAVES_JSON_ASOCIACIONES)
             for palabra in palabras
         }
         respuestas = self._consultar(preguntas)
@@ -127,7 +146,7 @@ class AsociacionesLlm:
         preguntas = {
             self._nombre_puentes(pareja): Pregunta(
                 PREGUNTA_PUENTES.format(primera=pareja[0], segunda=pareja[1], cantidad=self.cantidad_puentes),
-                CLAVE_RESPUESTA_PUENTES)
+                CLAVE_RESPUESTA_PUENTES, CLAVES_JSON_PUENTES)
             for pareja in parejas
         }
         respuestas = self._consultar(preguntas)
@@ -145,6 +164,7 @@ class AsociacionesLlm:
                 raise ErrorDeLlm(
                     f"Falta la clave de la API. Define la variable de entorno {VARIABLE_CLAVE_API} "
                     f'(en PowerShell: $env:{VARIABLE_CLAVE_API} = "tu-clave").')
+            self._cliente = anthropic.Anthropic(api_key=self._clave_api, timeout=SEGUNDOS_LIMITE_POR_LLAMADA)
             with ThreadPoolExecutor(max_workers=LLAMADAS_SIMULTANEAS) as grupo:
                 # list() fuerza a esperar a todas y propaga la primera excepción.
                 list(grupo.map(self._preguntar_y_guardar, pendientes.keys(), pendientes.values()))
@@ -184,36 +204,36 @@ class AsociacionesLlm:
         self._guardar_cache(nombre, self._preguntar_con_reintentos(nombre, pregunta))
 
     def _preguntar_con_reintentos(self, nombre: str, pregunta: Pregunta) -> list[str]:
+        """Repite la pregunta si la respuesta no sirve. Los fallos de red los reintenta el propio SDK."""
         ultimo_error: Exception | None = None
-        for intento in range(1, INTENTOS_POR_CONSULTA + 1):
+        for _ in range(INTENTOS_POR_CONSULTA):
             try:
                 return self._preguntar(pregunta)
-            except (urllib.error.URLError, TimeoutError, ErrorDeLlm) as error:
+            except RespuestaNoValida as error:
                 ultimo_error = error
-                if isinstance(error, urllib.error.HTTPError) and error.code in (401, 402, 403):
-                    break  # clave inválida o sin saldo: reintentar no sirve
-                time.sleep(SEGUNDOS_DE_ESPERA_ENTRE_INTENTOS * intento)
-        raise ErrorDeLlm(f"No se pudo obtener la respuesta de «{urllib.parse.unquote(nombre)}»: {ultimo_error}")
+            except (anthropic.APIStatusError, anthropic.APIConnectionError) as error:
+                ultimo_error = error
+                break
+        raise ErrorDeLlm(
+            f"No se pudo obtener la respuesta de «{urllib.parse.unquote(nombre)}»: {ultimo_error}") from ultimo_error
 
     def _preguntar(self, pregunta: Pregunta) -> list[str]:
-        cuerpo = {
-            "model": self.modelo,
-            "messages": [{"role": "user", "content": pregunta.texto}],
-            "thinking": {"type": "disabled"},   # sin razonamiento: más rápido y barato
-            "temperature": 0,
-            "response_format": {"type": "json_object"},
-            "max_tokens": 2000,
-        }
-        peticion = urllib.request.Request(
-            URL_API,
-            data=json.dumps(cuerpo).encode("utf-8"),
-            headers={"Content-Type": "application/json",
-                     "Authorization": f"Bearer {self._clave_api}"},
+        respuesta = self._cliente.messages.create(
+            model=self.modelo,
+            max_tokens=MAXIMO_DE_TOKENS,
+            messages=[{"role": "user", "content": pregunta.texto}],
+            output_config={
+                "effort": ESFUERZO,
+                "format": {"type": "json_schema", "schema": pregunta.esquema()},
+            },
         )
-        with urllib.request.urlopen(peticion, timeout=SEGUNDOS_LIMITE_POR_LLAMADA) as respuesta:
-            datos = json.loads(respuesta.read().decode("utf-8"))
+        if respuesta.stop_reason == "refusal":
+            raise ErrorDeLlm("el modelo ha rechazado la pregunta por sus filtros de seguridad")
+        if respuesta.stop_reason != "end_turn":  # p. ej. max_tokens o schema_enforcement_failed
+            raise RespuestaNoValida(f"respuesta incompleta ({respuesta.stop_reason})")
 
-        contenido = datos["choices"][0]["message"]["content"]
+        # Antes del texto puede haber bloques de razonamiento.
+        contenido = "".join(bloque.text for bloque in respuesta.content if bloque.type == "text")
         return self._interpretar_respuesta(contenido, pregunta.clave_de_respuesta)
 
     @staticmethod
@@ -221,7 +241,7 @@ class AsociacionesLlm:
         try:
             palabras = json.loads(contenido)[clave_de_respuesta]
         except (json.JSONDecodeError, KeyError, TypeError) as error:
-            raise ErrorDeLlm(f"respuesta con formato inesperado ({error})") from error
+            raise RespuestaNoValida(f"respuesta con formato inesperado ({error})") from error
 
         limpias: list[str] = []
         for palabra in palabras:
@@ -229,6 +249,6 @@ class AsociacionesLlm:
             if palabra_limpia and " " not in palabra_limpia and palabra_limpia not in limpias:
                 limpias.append(palabra_limpia)
         if not limpias:
-            raise ErrorDeLlm("el modelo no devolvió ninguna palabra")
+            raise RespuestaNoValida("el modelo no devolvió ninguna palabra")
         return limpias
 

@@ -103,9 +103,9 @@ def crear_parser() -> argparse.ArgumentParser:
                                    "También se puede indicar con la variable PUENTE_SWOW.")
     asociaciones.add_argument("--llm", action="store_true",
                               help=f"Añade las asociaciones de un modelo de lenguaje. Envía las palabras de "
-                                   f"entrada a la API de DeepSeek; requiere la variable {VARIABLE_CLAVE_API}.")
+                                   f"entrada a la API de Claude (Anthropic); requiere la variable {VARIABLE_CLAVE_API}.")
     asociaciones.add_argument("--llm-modelo", default=MODELO_POR_DEFECTO,
-                              help="Modelo de DeepSeek (por defecto %(default)s).")
+                              help="Modelo de Claude (por defecto %(default)s).")
     asociaciones.add_argument("--llm-asociaciones", type=int, default=ASOCIACIONES_POR_DEFECTO,
                               help="Asociaciones que se piden por palabra (por defecto %(default)s).")
     asociaciones.add_argument("--llm-puentes", type=int, default=PUENTES_POR_DEFECTO,

@@ -3,7 +3,7 @@
 __pycache__/
 *.pyc
 
-# Claves y configuración local (la clave de DeepSeek va en la variable de entorno DEEPSEEK_API_KEY)
+# Claves y configuración local (la clave de Claude va en la variable de entorno ANTHROPIC_API_KEY)
 .env
 
 # Referencia generada con los vectores cuantizados (se crea en los tests)
